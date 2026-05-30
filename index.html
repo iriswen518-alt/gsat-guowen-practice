@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學測國綜　模擬練習</title>
+<style>
+:root{
+  --ink:#1d2329; --ink2:#3c454d; --muted:#7a838c;
+  --line:#dfe3e7; --accent:#2a6f5b; --accent-bg:#edf5f1;
+  --exp-bg:#fafbfc; --pass-bg:#f5f6f8;
+}
+*{box-sizing:border-box;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{
+  font-family:"Songti TC","Noto Serif CJK TC","Source Han Serif TC",serif;
+  color:var(--ink); font-size:11.2pt; line-height:1.72; margin:0;
+}
+h1,h2,h3,.brandsans{font-family:"PingFang TC","Noto Sans CJK TC",sans-serif;}
+
+/* 封面 */
+.cover{height:96vh;display:flex;flex-direction:column;justify-content:center;
+  page-break-after:always;text-align:center;padding:0 16mm;}
+.cover .kik{font-size:13pt;letter-spacing:.4em;color:var(--accent);margin-bottom:18px;}
+.cover h1{font-size:30pt;margin:0 0 10px;letter-spacing:.06em;}
+.cover .sub{font-size:15pt;color:var(--ink2);margin-bottom:40px;letter-spacing:.1em;}
+.cover .ychips{display:flex;gap:14px;justify-content:center;margin-bottom:46px;}
+.cover .yc{border:1.5px solid var(--accent);color:var(--accent);border-radius:40px;
+  padding:8px 22px;font-size:13pt;font-family:"PingFang TC",sans-serif;}
+.note{max-width:560px;margin:0 auto;text-align:left;background:var(--pass-bg);
+  border-radius:10px;padding:18px 22px;font-size:10pt;line-height:1.85;color:var(--ink2);}
+.note b{color:var(--ink);}
+.note .date{color:var(--muted);margin-top:10px;font-size:9pt;}
+
+/* 年度 */
+.year{}
+.year-title{font-size:19pt;letter-spacing:.05em;margin:0 0 4px;padding-top:6px;
+  page-break-before:always;}
+.year-title:after{content:"";display:block;height:3px;background:var(--accent);
+  width:100%;margin-top:8px;border-radius:2px;}
+.year-meta{color:var(--muted);font-size:9.5pt;margin:6px 0 18px;font-family:"PingFang TC",sans-serif;}
+
+.part{font-size:14pt;margin:26px 0 8px;padding:7px 12px;background:var(--accent);
+  color:#fff;border-radius:6px;letter-spacing:.08em;}
+.sub{font-size:12pt;margin:18px 0 6px;color:var(--accent);
+  border-bottom:1px solid var(--line);padding-bottom:4px;}
+
+/* 題組 */
+.group{margin:14px 0 4px;}
+.grouphead{font-family:"PingFang TC",sans-serif;font-size:10pt;color:var(--accent);
+  font-weight:600;margin-bottom:6px;}
+.passage{background:var(--pass-bg);border-radius:8px;padding:13px 17px;margin-bottom:12px;
+  font-size:10.8pt;line-height:1.78;}
+.passage p{margin:0 0 8px;}
+.passage p:last-child{margin-bottom:0;}
+.passage .src{text-align:right;color:var(--muted);font-size:9.5pt;margin-top:6px;}
+.passage table,.q table{border-collapse:collapse;margin:8px 0;width:100%;font-size:10pt;}
+.passage th,.passage td,.q th,.q td{border:1px solid var(--line);padding:4px 8px;text-align:left;}
+.passage th,.q th{background:#eef1f3;font-family:"PingFang TC",sans-serif;}
+.figure{border:1px dashed #c4ccd2;border-radius:8px;padding:9px 13px;margin:9px 0;
+  color:var(--muted);font-size:9.8pt;background:#fcfdfe;}
+.figure:before{content:"🖼 ";}
+
+/* 題目 */
+.q{margin:0 0 14px;padding-bottom:10px;border-bottom:1px dotted #e6e9ec;
+  page-break-inside:avoid;}
+.qstem{margin-bottom:5px;}
+.qno{font-family:"PingFang TC",sans-serif;font-weight:700;margin-right:6px;color:var(--ink);}
+.multi{font-size:9pt;color:#b4632a;font-family:"PingFang TC",sans-serif;margin-left:2px;}
+.opts{margin:2px 0 6px;}
+.opt{margin:1px 0;}
+.subq{margin:4px 0;padding-left:6px;}
+
+.ans{font-family:"PingFang TC",sans-serif;font-size:10.4pt;background:var(--accent-bg);
+  border-radius:6px;padding:6px 12px;margin:6px 0 5px;color:#1f5546;}
+.ans:before{content:"答案";display:inline-block;background:var(--accent);color:#fff;
+  font-size:8.6pt;border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;}
+.nonsel .ans:before{content:"參考答案";}
+.exp{font-size:10.2pt;line-height:1.7;background:var(--exp-bg);border-left:none;
+  border-top:1px dashed var(--line);padding:7px 4px 0;color:var(--ink2);}
+.exp:before{content:"詳解";display:inline-block;color:var(--accent);font-weight:700;
+  font-family:"PingFang TC",sans-serif;font-size:9.6pt;margin-right:8px;}
+.exp ul{margin:4px 0;padding-left:20px;}
+.exp li{margin:2px 0;}
+@page{size:A4;margin:16mm 15mm 16mm;}
+
+/* ===== 互動層 ===== */
+body{margin:0;padding-bottom:60px;}
+.appbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);
+  box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.appbar .row{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;
+  gap:10px;padding:10px 16px;}
+.appbar .brand{font-family:"PingFang TC",sans-serif;font-weight:700;color:var(--accent);font-size:15px;}
+.seg{display:inline-flex;border:1px solid var(--accent);border-radius:8px;overflow:hidden;}
+.seg button{border:0;background:#fff;color:var(--accent);font-family:"PingFang TC",sans-serif;
+  font-size:13px;padding:6px 13px;cursor:pointer;}
+.seg button.on{background:var(--accent);color:#fff;}
+.btn{border:0;border-radius:8px;background:var(--accent);color:#fff;font-family:"PingFang TC",sans-serif;
+  font-size:13px;padding:7px 16px;cursor:pointer;}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.timer{font-family:"PingFang TC",sans-serif;font-size:14px;color:var(--ink2);}
+.timer b{color:var(--accent);font-variant-numeric:tabular-nums;}
+.spacer{flex:1;}
+.appbar .hint{max-width:900px;margin:0 auto;padding:0 16px 9px;font-size:11px;color:var(--muted);
+  font-family:"PingFang TC",sans-serif;}
+
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 0;}
+.year{display:none;}
+.year.active{display:block;}
+.year-title{page-break-before:auto;}
+
+/* 互動選項 */
+.opt{cursor:pointer;border:1px solid transparent;border-radius:7px;padding:5px 10px;margin:3px 0;
+  transition:background .12s,border-color .12s;}
+.mode-practice .opt:hover,.mode-exam .opt:hover{background:#f0f4f3;}
+.opt.chosen{background:var(--accent-bg);border-color:var(--accent);}
+.opt.opt-correct{background:#e6f4ec;border-color:#3aa776;}
+.opt.opt-correct:after{content:" ✓";color:#2e8b57;font-weight:700;}
+.opt.opt-wrongsel{background:#fdecec;border-color:#e08585;}
+.opt.opt-wrongsel:after{content:" ✗";color:#c0392b;font-weight:700;}
+.locked .opt{cursor:default;}
+
+/* 表格列型選項（量詞分類、對照表等） */
+tr.opt-row{cursor:pointer;}
+tr.opt-row:hover td{background:#f0f4f3;}
+tr.opt-row.chosen td{background:var(--accent-bg);}
+tr.opt-row.opt-correct td{background:#e6f4ec;}
+tr.opt-row.opt-correct td:first-child:after{content:" ✓";color:#2e8b57;font-weight:700;}
+tr.opt-row.opt-wrongsel td{background:#fdecec;}
+tr.opt-row.opt-wrongsel td:first-child:after{content:" ✗";color:#c0392b;font-weight:700;}
+.locked tr.opt-row{cursor:default;}
+
+.qtools{margin:5px 0 2px;display:flex;gap:8px;align-items:center;}
+.qbtn{border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:6px;
+  font-family:"PingFang TC",sans-serif;font-size:12px;padding:4px 11px;cursor:pointer;}
+.qbadge{font-family:"PingFang TC",sans-serif;font-size:12px;padding:2px 9px;border-radius:20px;}
+.qbadge.ok{background:#e6f4ec;color:#2e8b57;}
+.qbadge.part{background:#fff5e6;color:#b9791f;}
+.qbadge.no{background:#fdecec;color:#c0392b;}
+textarea.nonin{width:100%;min-height:54px;border:1px solid var(--line);border-radius:7px;
+  padding:8px 10px;font-family:inherit;font-size:10.6pt;line-height:1.6;margin:4px 0;resize:vertical;}
+.hidden{display:none !important;}
+
+/* 成績橫幅 */
+.scorebar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--accent);color:#fff;
+  font-family:"PingFang TC",sans-serif;transform:translateY(110%);transition:transform .25s;}
+.scorebar.show{transform:none;}
+.scorebar .in{max-width:900px;margin:0 auto;padding:11px 16px;display:flex;flex-wrap:wrap;
+  align-items:center;gap:14px;font-size:14px;}
+.scorebar .big{font-size:22px;font-weight:700;}
+.scorebar .sub{opacity:.9;font-size:12.5px;}
+.scorebar .x{margin-left:auto;background:#fff;color:var(--accent);border:0;border-radius:7px;
+  padding:6px 14px;cursor:pointer;font-family:inherit;font-size:13px;}
+
+@media print{
+  .appbar,.scorebar,.qtools,.year-meta{display:none !important;}
+  .year{display:block !important;}
+  .ans,.exp{display:block !important;}
+  .opt{cursor:default;}
+}
+</style></head>
+<body class="mode-practice">
+
+<div class="appbar">
+ <div class="row">
+   <span class="brand">國綜模擬練習</span>
+   <span class="seg years">
+     <button data-y="115" class="on">115</button><button data-y="114">114</button><button data-y="113">113</button>
+   </span>
+   <span class="seg modes">
+     <button data-m="practice" class="on">練習模式</button><button data-m="exam">測驗模式</button>
+   </span>
+   <span class="spacer"></span>
+   <span id="timerwrap" class="timer hidden">⏱ <b id="tval">90:00</b></span>
+   <button id="btn-timer" class="btn ghost">計時 90 分</button>
+   <button id="btn-submit" class="btn">交卷批改</button>
+   <button id="btn-reset" class="btn ghost">重作本卷</button>
+ </div>
+ <div class="hint">練習模式：每題可隨時按「對答案」即時看詳解。測驗模式：作答後按「交卷批改」一次評分。單選 2 分、多選依官方逐選項計分；非選擇題附大考中心參考答案，請自行對照評分。</div>
+</div>
+<div class="scorebar" id="scorebar"><div class="in">
+  <span class="big" id="sc-big">—</span><span class="sub" id="sc-sub"></span>
+  <button class="x" id="sc-close">關閉</button>
+</div></div>
+
+<div class="wrap">
+<section class="year" id="y115">
+  <h1 class="year-title">115 學年度學科能力測驗　國語文綜合能力測驗</h1>
+
+  <h2 class="part">第壹部分　選擇題</h2>
+  <h3 class="sub">一、單選題</h3>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">1.</span>下列各組「」內的字，讀音前後相同的是：</div>
+    <div class="opts">
+      <div class="opt">(A)取枕「攲」臥／風光「旖」旎</div>
+      <div class="opt">(B)略「諳」水性／「喑」啞難言</div>
+      <div class="opt">(C)「枇」杷甘美／「毗」鄰而居</div>
+      <div class="opt">(D)燎原莫「遏」／登門拜「謁」</div>
+    </div>
+    <div class="ans">答案：C</div>
+    <div class="exp">詳解：(C)「枇」、「毗」皆讀 ㄆㄧˊ，前後相同。(A)「攲」讀 ㄑㄧ（傾斜），「旖」讀 ㄧˇ，不同。(B)「諳」讀 ㄢ（熟悉），「喑」讀 ㄧㄣ（啞），不同。(D)「遏」讀 ㄜˋ（阻止），「謁」讀 ㄧㄝˋ（拜見），不同。故選 C。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">2.</span>下列文句，完全沒有錯別字的是：</div>
+    <div class="opts">
+      <div class="opt">(A)詐騙行為絕不可姑息，方能以儆效尤</div>
+      <div class="opt">(B)人工智慧日新月異，影響力無遠弗界</div>
+      <div class="opt">(C)大伯退休後離群所居，仍常惦念老友</div>
+      <div class="opt">(D)老吳自詡滿腹經綸，卻昧於人情事故</div>
+    </div>
+    <div class="ans">答案：A</div>
+    <div class="exp">詳解：(A)「以儆效尤」用字正確，指懲罰一人以警戒仿效作惡者。(B)「無遠弗界」應作「無遠弗屆」，「屆」為到達之意。(C)「離群所居」應作「離群索居」，「索」為獨自之意。(D)「人情事故」應作「人情世故」，指處世經驗。故選 A。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">3.</span>依據資料甲、乙，下列敘述最適當的是：</div>
+    <div class="passage">
+      <p>甲、鄭用錫、林占梅為清代新竹文學名家，鄭用錫次子鄭如梁娶林占梅之妹為妻。林占梅年幼喪父，由叔父林祥雲撫養成人。</p>
+      <p>乙、鄭用錫曾寫給林占梅一首祝賀詩：「四方男子志，今更挂桑弧。天上誕麟種，人間浴鳳雛。共誇田得玉，早叶夢投珠。清福知誰享，孤山一幅圖。」</p>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)遞送賀詩的信封上，可題「鳳侶鸞儔」呼應詩意</div>
+      <div class="opt">(B)詩中藉「得玉」、「投珠」，讚美林占梅玉樹臨風</div>
+      <div class="opt">(C)若鄭用錫一併附上箋札，末尾署名前可自稱「家岳父」</div>
+      <div class="opt">(D)若鄭用錫同時寫信向林祥雲致賀，可稱林祥雲「姻兄」</div>
+    </div>
+    <div class="ans">答案：D</div>
+    <div class="exp">詳解：詩以「挂桑弧」（男子生）、「誕麟種」、「浴鳳雛」、「夢投珠」（皆指得子）祝賀林占梅得男。鄭用錫之子娶林占梅之妹，兩家為姻親。(D)林祥雲為林占梅叔父，與鄭用錫平輩且有姻親關係，稱「姻兄」合宜，故正確。(A)「鳳侶鸞儔」為祝賀婚姻、夫妻和諧之語，與「賀生子」詩意不合。(B)「得玉」「投珠」是賀生貴子（弄璋），非讚美儀容「玉樹臨風」。(C)鄭用錫之子娶林占梅之妹，鄭用錫應為林占梅之「姻親長輩／親家」一輩，自稱「家岳父」於關係、稱謂均不合。故選 D。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">4.</span>依據右框，下列篇章的解讀，最適當的是：</div>
+    <div class="passage">
+      <p>①大臣甚貴，偏黨眾強。</p>
+      <p>②聽以爵，不以眾言參驗。</p>
+      <p>③無禮而侮大鄰，貪愎而拙交。</p>
+      <p>④境內之傑不事，而求封外之士。</p>
+      <p>⑤財物寡，無守戰之備而輕攻伐。</p>
+      <p>⑥大臣隆盛，外藉敵國，內困百姓，以攻怨讎。</p>
+      <p>有這些情況，國家可能走向敗亡啊！（韓非）</p>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)〈鴻門宴〉中，范增指沛公「其志不在小」，意在避免楚軍陷入①②</div>
+      <div class="opt">(B)〈燭之武退秦師〉中，晉文公謂「失其所與，不知」，意在避免晉國陷入③</div>
+      <div class="opt">(C)〈諫逐客書〉中，李斯以「藉寇兵而齎盜糧」為喻，意在警示執政者勿陷入④⑥</div>
+      <div class="opt">(D)《孟子》中，孟子舉出「塗有餓莩而不知發，人死，則曰：『非我也，歲也。』」的荒謬，意在警示執政者勿陷入⑤</div>
+    </div>
+    <div class="ans">答案：B</div>
+    <div class="exp">詳解：右框引韓非所列國家敗亡之徵。③「無禮而侮大鄰，貪愎而拙交」指對大國無禮、交鄰失策。晉文公語出〈燭之武退秦師〉：「失其所與，不知（智）」，正是警惕晉國不可因攻鄭而失去盟友（秦），即避免陷入③「拙交」之失，故 (B) 正確。(A)范增言沛公「其志不在小」是提醒項羽除掉劉邦這一外患，與①「大臣偏黨」、②「聽以爵不參驗」之內政弊端無關。(C)李斯「藉寇兵而齎盜糧」喻逐客等於資助敵國，對應的是「驅逐人才」（近④「不用境內之傑」）而非⑥「大臣隆盛、外藉敵國」之意，搭配不全。(D)孟子斥「塗有餓莩而不知發」是批評為政者不知開倉賑濟、推諉於年歲，屬「不行仁政」，與⑤「財物寡而輕攻伐」之語意不合。故選 B。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">5.</span>下列是一段古文，依據文意，甲、乙、丙、丁、戊排列順序最適當的是：</div>
+    <div class="passage">
+      <p>夫三代之君，惟不忍鄙其民而欺之，</p>
+      <p>甲、及其不可聽也</p>
+      <p>乙、以觀其意之所嚮</p>
+      <p>丙、而服其不然之心</p>
+      <p>丁、故天下有故，而其議及於百姓</p>
+      <p>戊、則又反覆而諭之，以窮極其說</p>
+      <p>是以其民親而愛之。（蘇軾〈書論〉）</p>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)乙丙丁戊甲</div>
+      <div class="opt">(B)丙丁戊甲乙</div>
+      <div class="opt">(C)丁乙甲戊丙</div>
+      <div class="opt">(D)戊丙甲乙丁</div>
+    </div>
+    <div class="ans">答案：C</div>
+    <div class="exp">詳解：語意脈絡為：三代之君不忍鄙視百姓而欺瞞之──「丁」天下有事便讓百姓議論──「乙」藉此觀察民意趨向──「甲」等到百姓之議不可採行時──「戊」便反覆曉諭、把道理講到極致──「丙」使百姓心服其「不然（不採納）」之決定──最終「民親而愛之」。故順序為丁乙甲戊丙，選 C。其餘選項銜接於「觀意所嚮」「不可聽」「反覆諭之」「服其心」的因果次第上均不通順。</div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">6–8 為題組</div>
+    <div class="passage">
+      <p>臺灣杉樹形高聳，魯凱族稱它為「撞到月亮的樹」。2023年找到的全臺最高樹「大安溪倚天劍」（84.1公尺），即是臺灣杉。</p>
+      <p>不久後，臺灣杉相繼在中國大陸湖北、雲南、福建和緬甸、越南北部被發現，臺灣特有屬的位階不再，但有研究發現：臺灣杉堪稱活化石，它最古老的化石紀錄可溯至阿拉斯加約一億年前的白堊紀地層，在整個新生代，也零星分布於歐亞大陸和北美洲。令學者驚訝的是，億萬年來臺灣杉似乎未改變樣貌，與現生臺灣杉在形態上幾無差別。此外，雖然目前僅分布於東亞幾處地區，但在悠久的地質年代裡，臺灣杉曾廣闊分布於北半球，甚至靠近北極圈，似乎暗示它曾具有適應多樣環境的能力。</p>
+      <p>依據現生臺灣杉族群DNA取樣的結果，發現：雖然臺灣杉整體的遺傳多樣性很低，但臺灣島與亞洲大陸的臺灣杉在遺傳上分化程度較高，各自演化出新的或保留了獨特的古老基因型。進一步以分子鐘分析，兩地的臺灣杉分離至少有兩、三百萬年。學者於是推測，臺灣杉的祖先應該原本在東亞廣泛分布，受第四紀冰河期影響而導致分布破碎化。雲南、越南北部和臺灣島的臺灣杉擁有最高的遺傳多樣性，這些地方很可能是臺灣杉祖先在冰河期的避難所，其餘則是從避難所擴張出去的族群。</p>
+      <div class="src">（改寫自游旨价《通往世界的植物─臺灣高山植物的時空旅史》）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">6.</span>關於上文書寫方式與內容，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)以「臺灣杉如何被發現」、「臺灣杉的祖先如何繁衍擴張族群」為說明主軸</div>
+        <div class="opt">(B)從早田文藏獲得標本與化石而建立一個新屬，使臺灣杉進入國際視野說起</div>
+        <div class="opt">(C)結合時間與空間，揭示由亞洲南部擴散而出的臺灣杉，遠古曾廣布北半球</div>
+        <div class="opt">(D)引學者看法，指出時空環境對臺灣杉分布的影響，第四紀冰河期尤為關鍵</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)末段明引學者推測，指出臺灣杉分布受第四紀冰河期影響而破碎化，以時空環境為主軸，且「第四紀冰河期」為關鍵，正確。(A)主軸非「如何被發現」，且未談繁衍方式。(B)文中未提早田文藏其人其事，屬臆加。(C)文中說臺灣杉「曾廣闊分布於北半球」是遠古早有的分布，並非「由亞洲南部擴散而出」才廣布北半球，因果與方向倒置。故選 D。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">7.</span>關於①、②是否符合上文內容，最適當的研判是：</div>
+      <div class="passage">
+        <p>①臺灣杉從悠久的地質年代存活至今，基因雖有所演化，外貌幾乎不變。</p>
+        <p>②臺灣島的臺灣杉遺傳多樣性高，故「臺灣杉屬」應為裸子植物特有屬。</p>
+      </div>
+      <div class="opts">
+        <div class="opt">(A)①、②皆符合</div>
+        <div class="opt">(B)①、②皆不符合</div>
+        <div class="opt">(C)①符合，②不符合</div>
+        <div class="opt">(D)①不符合，②符合</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：①符合──文中言臺灣杉「億萬年來似乎未改變樣貌」，形態幾無差別，但兩地族群「各自演化出新的基因型」，故外貌不變而基因有演化，①正確。②不符合──文中明言臺灣杉已在中國大陸、緬甸、越南等地被發現，「臺灣特有屬的位階不再」，且臺灣島臺灣杉遺傳多樣性其實偏低（高者為雲南、越南北部、臺灣島合稱），更不能據此推論為「特有屬」。故選 C。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">8.</span>下列方框內是一段學術論文摘要，內容與上文第三段畫底線處相近。關於二者寫作方式的異同，敘述最適當的是：</div>
+      <div class="passage">
+        <p>本研究使用五個cpDNA序列片段，分析臺灣杉屬族群間的遺傳變異，結果只找到八種cpDNA單套型，而在臺灣的臺灣杉屬族群中只發現一種cpDNA單套型，且此單套型與東南亞洲大陸所有臺灣杉屬族群普遍存在的單套型，有八個突變步驟的差異，顯示兩者存在極大分化。</p>
+      </div>
+      <div class="opts">
+        <div class="opt">(A)前者（論文摘要）的口吻不忌冷硬，後者（上文）則筆調溫婉淺近，並加入個人的感受吸引讀者</div>
+        <div class="opt">(B)前者不忌用專有名詞，後者則幾乎不用專有名詞，但引用數據讓讀者易懂</div>
+        <div class="opt">(C)二者皆揭示研究方法與主要發現，並述及研究限制與他人觀點，以求審慎</div>
+        <div class="opt">(D)二者立場皆客觀，但前者是研究者自述成果，後者是寫作者綜述既有成果</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)論文摘要以「本研究使用……」自述研究方法與成果，立場客觀；上文則為科普寫作者綜述既有研究而成，二者立場皆客觀但身分有別，正確。(A)上文並非以「個人感受」吸引讀者，而是綜述學者看法。(B)上文同樣使用「遺傳多樣性」「分子鐘」「基因型」等專有名詞，並非「幾乎不用」。(C)上文僅綜述發現與推測，並未「述及研究限制」，論文摘要也未明言研究限制。故選 D。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">9–10 為題組</div>
+    <div class="passage">
+      <p>小說集裡另有兩篇故事由主角福爾摩斯自述，這全新的寫法未替兩篇小說增色。〈皮膚變白的軍人〉中有人在麻風病患的床上睡過一夜，竟染上一種不是麻風病卻狀似麻風病的疾患，這種巧合實在牽強。又先前的故事說華生太太死於1893年，這故事卻說發生在1903年華生結婚期間，福爾摩斯迷於是懷疑善良的華生結過不只一次婚。</p>
+      <p>至於〈獅鬃毛〉，先別管故事裡的水母是否真那麼危險，問題是，福爾摩斯說他原先未發現麥菲遜死於海中生物攻擊，是因為他看到死者的毛巾是乾的，以致誤判死者沒下過水。如此說來，麥菲遜與殺人水母纏鬥時，半根頭髮都沒溼嘍……唉！</p>
+      <p>身為醫生的柯南‧道爾，曾在1891年公開指出科赫宣稱「結核菌素能治療結核病」絕不可信。由於當時不少人接受沃羅諾夫醫生發明的回春手術，將動物腺體移植到人類身上，他寫下小說集裡的〈爬行人〉，描寫一名著名生理學教授注射了一種據稱能返老還童的藥後，出現詭異行為，藉以再次批判現實世界的偽科學。</p>
+      <div class="src">（改寫自馬丁‧費德著，柯清心譯《柯南‧道爾所不知道的福爾摩斯》）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">9.</span>上文第三段末尾的「唉」，感嘆的原因最可能是：</div>
+      <div class="opts">
+        <div class="opt">(A)道爾線索布置顯得片面粗疏</div>
+        <div class="opt">(B)道爾誇大了水母的生物特性</div>
+        <div class="opt">(C)福爾摩斯不是善於敘事的人</div>
+        <div class="opt">(D)福爾摩斯不能坦誠面對錯誤</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：此段（即引文第二段，敘〈獅鬃毛〉）作者指出：道爾以「毛巾是乾的」推斷死者沒下水，但麥菲遜既與水母在海中纏鬥，「半根頭髮都沒溼」於理不通，可見作者線索安排前後矛盾、粗疏，故「唉」是對道爾布局疏漏的無奈感嘆，(A) 正確。(B)文中明言「先別管水母是否真危險」，重點不在誇大水母。(C)(D)針對「福爾摩斯」，但此處批評的是作者道爾的情節安排，非角色性格。故選 A。<br>（按：題目所稱「第三段」依官方計分，對應引文中論〈獅鬃毛〉的段落。）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">10.</span>依據上文，有關柯南‧道爾創作福爾摩斯小說，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)福爾摩斯故事常以華生為敘述者，在改變敘事者時便容易出現寫作的失誤</div>
+        <div class="opt">(B)小說融入歌劇，若讀者不懂歌劇內容，便無法察覺音樂時間不夠掩護偷聽</div>
+        <div class="opt">(C)小說出現一些時間的矛盾時，福爾摩斯迷可能會順應錯誤，產生新的解釋</div>
+        <div class="opt">(D)柯南‧道爾總能在作品中呈現醫生專業，並常借用小說批判現實中的醫學</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：(C)文中舉華生太太卒年（1893）與故事時間（1903）矛盾，「福爾摩斯迷於是懷疑善良的華生結過不只一次婚」，正是讀者順應錯誤而衍生新解釋，正確。(A)文中只說改由福爾摩斯自述「未替小說增色」，並未說「改變敘事者就容易失誤」，且失誤例（時間、巧合）不必然源於換敘事者。(B)文中未提歌劇相關情節，屬無中生有。(D)道爾批判的是偽科學（結核菌素、回春術），用「總能呈現醫生專業」「批判醫學」概括過當。故選 C。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">11–13 為題組</div>
+    <div class="passage">
+      <p>從十一世紀末到十六世紀初，西方史家大致都承認這期間是騎士的鼎盛時代，由騎士構成西方武力的主體。從國家的觀點來看，騎士與文吏平行，構成國王的左右手，前者代表武力，後者代表法律。與此相對，中國的「俠」即使在武力極盛的西漢，也沒有成為國家武力的一部分。相反地，「俠」的武力在朝廷眼中是敵對性的，必須加以消滅。</p>
+      <p>自漢代以來，中國社會一天天走上重文輕武的道路，「俠」作為武力集團終於解體，後來甚至也不必然和「武」連在一起。自東漢起，「俠」突破了「武」的領域，成為一種超越精神，並進入儒生文士的道德意識中。故論及「俠」對中國文化的影響，不能不特別注重「俠」與「士」的關係。</p>
+      <p>和西方騎士相似，中國古代的「士」一方面承擔著建立和維持政治、文化秩序的任務，另一方面又發展出不肯屈服於權威、持「道」以議政的批判傳統。我們通常認定這一傳統的來源在儒家，這個判斷大體上是有根據的。然而從東漢名士的集體反抗行動來看，「俠」見義勇為的作風有極其重要的影響。當時的黨錮之士在道理上固然以儒家為依歸，激昂慷慨的俠節卻提供了他們情感上的動力，後世富於批判精神的儒者也往往帶有「俠氣」。這一發展其實也是很自然的，因為儒家傳統中本有一股「狂」的精神，能與「俠風」一拍即合。</p>
+      <div class="src">（改寫自余英時〈俠與中國文化〉）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">11.</span>依據上文，關於中國古代的「俠」，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)由於社會重文輕武，導致俠與菁英士人處於對立狀態</div>
+        <div class="opt">(B)俠有激昂慷慨的氣概，可追溯到古代儒家的議政傳統</div>
+        <div class="opt">(C)東漢俠的勢力遠逾以往，乃促成名士的集體反抗行動</div>
+        <div class="opt">(D)俠風狂放進取的一面，與儒者不屈服的批判精神相契</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)末段言儒家本有一股「狂」的精神，能與「俠風」一拍即合，而後世批判精神的儒者多帶「俠氣」，可見俠之狂放進取與儒者不屈的批判精神相契，正確。(A)重文輕武使俠「作為武力集團」解體，但俠精神反而進入士人意識，二者並非對立。(B)俠的激昂慷慨並非「源自儒家議政傳統」；文中是說俠為黨錮之士提供「情感動力」，而非俠氣源於儒家。(C)促成名士反抗的是俠「見義勇為的作風／情感動力」，而非「俠的勢力遠逾以往」，文中亦言俠作為武力集團已解體。故選 D。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">12.</span>關於①、②是否符合上文寫作策略，最適當的研判是：</div>
+      <div class="passage">
+        <p>①以西方騎士為對照，闡述中國之「士」與武力的關係。</p>
+        <p>②通過儒家思想與俠的比較，說明中國古代俠文化的興衰。</p>
+      </div>
+      <div class="opts">
+        <div class="opt">(A)①、②皆符合</div>
+        <div class="opt">(B)①、②皆不符合</div>
+        <div class="opt">(C)①符合，②不符合</div>
+        <div class="opt">(D)①不符合，②無法判斷</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：①不符合──文中以西方騎士對照的是中國的「俠」（俠不被納入國家武力），用以凸顯俠的處境；論「士」時是說士與騎士「相似」而非對照，且重點在士的批判傳統，非「士與武力的關係」。②不符合──文章談儒家與俠是「相通、互補（一拍即合）」的關係，闡明俠精神進入士人意識的「影響」，並非比較二者以說明「俠文化的興衰」。故①②皆不符，選 B。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">13.</span>依據上文，如果想為畫線處提供文獻佐證，最適合引用的是：</div>
+      <div class="opts">
+        <div class="opt">(A)桀紂之失天下也，失其民也，失其民者，失其心也</div>
+        <div class="opt">(B)殘賊之人，謂之一夫，聞誅一夫紂矣，未聞弒君也</div>
+        <div class="opt">(C)天行有常，不為堯存，不為桀亡，應之以治則吉，應之以亂則凶</div>
+        <div class="opt">(D)紂之不善，不如是之甚也，是以君子惡居下流，天下之惡皆歸焉</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：畫線處指士人「不肯屈服於權威、持『道』以議政」的批判傳統。(B)孟子「殘賊之人謂之一夫，聞誅一夫紂矣，未聞弒君也」，公然否定暴君的正當性、不為君權所屈，正是不屈權威、持道批判的最佳佐證，故正確。(A)言「失民心則失天下」，屬民本思想但偏施政成敗，非「批判權威」。(C)荀子言天道有常，與「持道議政、批判權威」無涉。(D)子貢語，是為紂辯解、勸人勿居下流，與不屈服權威的批判精神不合。故選 B。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">14–15 為題組</div>
+    <div class="passage">
+      <p>閱讀下表，回答14–15題。</p>
+      <table>
+        <tr><th colspan="4">量詞的類別</th><th>例子</th></tr>
+        <tr><td rowspan="7">名量詞<br>（表示人、事、物數量的單位）</td><td rowspan="5">專用量詞</td><td colspan="2">個體量詞</td><td>個　位　條　張　顆　本　輛　艘</td></tr>
+        <tr><td colspan="2">集合量詞</td><td>副　套　打　群</td></tr>
+        <tr><td colspan="2">度量衡量詞</td><td>公尺　公斤　公升　公頃</td></tr>
+        <tr><td colspan="2">不定量詞</td><td>些　點</td></tr>
+        <tr><td colspan="2">準量詞</td><td>星期　小時</td></tr>
+        <tr><td colspan="3">借用量詞</td><td>腔（一腔熱血）　身（一身傲骨）<br>床（一床棉被）　葉（一葉扁舟）</td></tr>
+        <tr><td colspan="3"></td><td></td></tr>
+        <tr><td rowspan="2">動量詞<br>（表示動作次數的單位）</td><td colspan="3">專用量詞</td><td>下　回　次　趟　場　遍　頓　遭</td></tr>
+        <tr><td colspan="3">借用量詞</td><td>眼（看一眼）　腳（踢兩腳）<br>刀（切五刀）　口（咬幾口）</td></tr>
+      </table>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">14.</span>依據上表，對右框5個量詞進行分類，最適當的是：</div>
+      <div class="passage">
+        <p>①夫人與禽各為一「類」。</p>
+        <p>②孟嘗君予車五十「乘」。</p>
+        <p>③劉姥姥留神打量了黛玉一「番」。</p>
+        <p>④見靖驚喜，召坐，環飲十數「巡」。</p>
+        <p>⑤或當龍戰三二十「載」，建少功業。</p>
+      </div>
+      <table>
+        <tr><th></th><th>名量詞</th><th>動量詞</th></tr>
+        <tr><td>(A)</td><td>①②</td><td>③④⑤</td></tr>
+        <tr><td>(B)</td><td>①②⑤</td><td>③④</td></tr>
+        <tr><td>(C)</td><td>①③⑤</td><td>②④</td></tr>
+        <tr><td>(D)</td><td>②④⑤</td><td>①③</td></tr>
+      </table>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：名量詞計量人事物之數量，動量詞計量動作之次數。①「一類」計量種類（人與禽各為一類）為名量詞。②「五十乘」計量車輛數，名量詞。⑤「三二十載」計量年數（時間單位，屬名量／準量範疇），名量詞。③「一番」（打量一番）計量「打量」這一動作的回數，動量詞。④「十數巡」（環飲十數巡）計量「飲」的輪次，動量詞。故名量＝①②⑤、動量＝③④，選 B。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">15.</span>依據上表，關於「名量詞中的借用量詞」與「動量詞中的借用量詞」，敘述不適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)前者與數詞「一」結合時，「一」即表示「滿」、「全」的意思</div>
+        <div class="opt">(B)後者可作為某種行為的次數單位，也表示該行為所憑藉的事物</div>
+        <div class="opt">(C)二者都可將名詞借用為量詞，且須與數詞結合，才會產生量詞意義</div>
+        <div class="opt">(D)二者都可凸顯事物或動作的形象性，藉以營造出鮮明具體的畫面感</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：本題選「不適當」者。(A)名量借用量詞如「一腔熱血、一身傲骨、一床棉被、一葉扁舟」，與「一」結合時「滿、全」之意僅見於「一腔、一身」，「一葉扁舟」之「一」是「一隻、一艘」之意，並非都表「滿、全」，敘述以偏概全，故為不適當，選 A。(B)動量借用量詞如「眼（看一眼）、腳（踢兩腳）、刀（切五刀）、口（咬幾口）」，既計次數又指動作所憑藉的器官／工具，正確。(C)二者皆由名詞借作量詞，須與數詞結合方顯量詞義，正確。(D)借用量詞具形象性、畫面感，正確。故選 A。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">16–18 為題組</div>
+    <div class="passage">
+      <p>「肥皂」一詞古已有之。宋代筆記《雞肋編》中提到：「浙中少皂莢，澡面、浣衣皆用肥珠子。……子圓黑肥大，肉亦厚，膏潤於皂莢，故一名肥皂。」「皂莢」，據明代李時珍《本草綱目》所述，莢之樹皂，故名。枝間多刺，夏開細黃花。結莢有三種：一種小如豬牙，全無滋潤；一種長而肥厚，多脂而黏；一種長而瘦薄，枯燥不黏。以多脂者為佳。《本草綱目》另收錄「肥皂莢」，此樹生高山中，五、六月開白花。結莢長三、四寸，而肥厚多肉，內有黑子數顆，大如指頭，不正圓，其色如漆而甚堅。</p>
+      <p>皂莢、肥皂莢的果實皆富含皂素，將果實搗碎加水揉搓，出現白色泡沫，即可供洗濯之用。肥皂莢還可製成類似今日香皂的「肥皂團」。在南宋周密《武林舊事》中，臨安已有專門販售肥皂團的商鋪。《本草綱目》記載了肥皂團的製作方法與功用：「十月採莢，煮熟，搗爛和白麵及諸香作丸。澡身面，去垢而膩潤，勝於皂莢也。」</p>
+      <p>香皂的身影也在明清文學作品中出現。《金瓶梅》第27回，寫西門慶等著丫頭取「茉莉花肥皂」洗臉，潘金蓮則調侃他「臉洗得比人家屁股還白」。清初李漁《閒情偶寄》稱香皂「以江南六合縣出者為第一，但價值稍昂，又恐遠不能致，多則浴體，少則止以浴面。」《紅樓夢》第58回中，襲人讓婆子給伶人芳官送去花露油、香皂洗頭。可知香皂在富貴家庭中已普遍使用，不過，尋常百姓家並不多見。</p>
+      <p>現代肥皂係由油脂與鹼性物質經「皂化反應」製成。工業皂以高溫皂化，製程快、成本低，清潔力強，能滿足消費需求。但添加的人工香料、防腐劑，可能刺激皮膚，且製程常伴隨環境汙染，不利永續發展。隨著環保意識抬頭與自然生活風潮興起，以植物油與草本萃取物低溫皂化製成的手工皂重獲青睞。它保留了天然甘油，保溼力高，且與古代肥皂團相同，皆可生物分解。</p>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">16.</span>依據上文，關於皂莢與肥皂莢，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)無論皂莢或肥皂莢，其洗淨力強弱均取決於莢果短長</div>
+        <div class="opt">(B)皂莢與肥皂莢皆須將莢果煮熟後搗碎，方能用於洗滌</div>
+        <div class="opt">(C)不同品種的皂莢，去垢力有別，但滋潤程度皆優於肥皂莢</div>
+        <div class="opt">(D)皂莢名「皂」，與顏色有關；肥皂莢名「肥」，與莢果有關</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)《雞肋編》言肥珠子「圓黑肥大」、皂莢「莢之樹皂」（皂即黑色），可知「皂」與黑色（顏色）有關；「肥皂莢」結莢「肥厚多肉」，故「肥」與莢果肥厚有關，正確。(A)文中只比較皂莢三品種以「多脂者為佳」，並非「均取決於短長」。(B)皂莢、肥皂莢果實「搗碎加水揉搓」即可洗濯，「煮熟搗爛」是製「肥皂團」的工序，並非洗滌的必要前提。(C)文中未比較皂莢與肥皂莢的滋潤程度，「皆優於肥皂莢」為臆測。故選 D。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">17.</span>關於「香皂」在上文所引明清文學作品中的文化意涵，闡釋最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)具洗滌功能，藉以傳達對人心淨化的期許</div>
+        <div class="opt">(B)因價格不菲，可區別身分階層與生活品味</div>
+        <div class="opt">(C)融入地域元素，呈現製造地植物分布的特色</div>
+        <div class="opt">(D)展現工藝水準，配合不同功能需求而客製化</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：文中藉《金瓶梅》《閒情偶寄》《紅樓夢》指出香皂「價值稍昂」、多見於富貴家庭、「尋常百姓家並不多見」，可知香皂在當時是區別身分階層、生活品味的象徵，(B) 正確。(A)文中未藉香皂寄寓「人心淨化」之意。(C)李漁言六合縣產者為第一，是論產地優劣，非呈現「植物分布特色」。(D)文中無「依功能客製化」的工藝描寫。故選 B。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">18.</span>依據上文，關於現代手工皂與工業皂，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)二者製作原理與肥皂團並無不同，差別在於潔淨成分的來源</div>
+        <div class="opt">(B)二者在「皂化反應」製程中，因分別合成皂素或香料而有差別</div>
+        <div class="opt">(C)前者添加植物油，環境成本低；後者添加防腐劑，洗後抗菌力高</div>
+        <div class="opt">(D)前者成分較天然，洗後肌膚不乾澀；後者保存期限長，銷售價格低</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)手工皂以植物油、草本萃取物低溫皂化，保留天然甘油、保溼力高（成分天然、肌膚不乾澀）；工業皂添加防腐劑、製程快成本低（保存久、價格低），正確。(A)現代皂係「油脂與鹼性物質皂化反應」而成，與古代「皂莢富含皂素」的原理不同，「並無不同」有誤。(B)皂化反應是油脂與鹼作用，並非「合成皂素或香料」。(C)文中未言工業皂「洗後抗菌力高」，屬臆加。故選 D。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">19–21 為題組</div>
+    <div class="passage">
+      <div class="figure">〔圖〕懷素〈自敘帖〉（局部）草書書法照片，旁附說明文字：「故宮博物院為慶祝百年院慶，透過異業合作，推出〈自敘帖〉特仕版電動摩托車，將草書意境融入設計中。」</div>
+      <p>西元八世紀左右的盛唐，出現一種新型態的草書，後人以「狂草」稱呼。唐代狂草真跡存世者寥寥無幾，草書名品多以摹本、臨本、仿本或刻本的形式廣為流傳。今傳世名聲最大、影響最廣的狂草作品，堪稱唐代僧人懷素的〈自敘帖〉長卷。</p>
+      <p>〈自敘帖〉本幅部分書有126行，702字，是懷素自述出身、經歷與交遊的重要文獻。懷素二十餘歲即以草書聞名，並以驚人的即席表演結交當代名公。〈自敘帖〉中將近一半篇幅節錄眾人觀其作書有感所撰之詩作，描述他在眾人圍觀下激情揮毫的景況，例如：「奔蛇走虺勢入座，驟雨旋風聲滿堂」、「筆下唯看激電流，字成只畏盤龍走」、「醉來信手兩三行，醒後卻書書不得」、「心手相師勢轉奇，詭形怪狀翻合宜」、「忽然絕叫三五聲，滿壁縱橫千萬字」、「遠鶴無前侶，孤雲寄太虛。狂來輕世界，醉裡得真如」等，為八世紀的書法表演現場留下難得的紀錄。懷素的書法表演頗富神異色彩，筆下充滿驚奇的物象變化，詩作中還有人強調連懷素自己也不知如何寫成的。在觀賞者眼中，懷素能在草書中興風作浪、幻化出種種物象的能力，恐怕是當時人的普遍認知與期待，是唐代佛道盛行、社會瀰漫濃厚宗教氛圍下的產物。</p>
+      <p>〈自敘帖〉書法用筆迅速，筆勢連綿，然字形結構謹守草法，線條穩定圓轉。全卷可見節奏緩起漸快，卷中段以後愈書愈放，但絕非倚靠靈感驅使的即興之作。國立故宮博物院藏本〈自敘帖〉，每行第一字墨色飽滿，漸寫漸乾，直到寫完行末最後一字。所謂「法度」看似不存在，卻其實無所不在，是興風作浪的浪漫藉以依存的基礎。</p>
+      <div class="src">（改寫自盧慧紋〈興風作浪的浪漫〉）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">19.</span>依據上文，關於〈自敘帖〉中詩作對懷素其人其書的描述，說明最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)以奔蛇、走虺、遠鶴等物象，說明運筆時身形的伸展變化</div>
+        <div class="opt">(B)以盤龍走、滿壁縱橫，形容其運筆速度時而迅疾時而徐緩</div>
+        <div class="opt">(C)下筆時近乎顛狂且不忌飲酒，觀者卻能從中印證佛道之理</div>
+        <div class="opt">(D)心手相師，乍看怪異不合常軌，卻能引發觀者多重的聯想</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)「心手相師勢轉奇，詭形怪狀翻合宜」謂其書乍看詭形怪狀、不合常軌，卻能令觀者於草書中幻化出種種物象、引發多重聯想，正確。(A)奔蛇、走虺、遠鶴等是形容「筆勢／字形」的物象變化，非說明「身形伸展」。(B)「盤龍走」「滿壁縱橫」狀其筆勢迅疾奔放，並非寫「時疾時緩」。(C)文中言懷素表演「富神異色彩」、是宗教氛圍下的「產物」，並非觀者藉以「印證佛道之理」。故選 D。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">20.</span>關於上文對〈自敘帖〉的敘述，最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)觀者可以透過墨色由濃到淡的變化，推想其換行蘸墨的規律</div>
+        <div class="opt">(B)藉助神異力量書寫的怪奇字形，具奔放不拘且震懾人心之美</div>
+        <div class="opt">(C)以摹本、臨本、仿本或刻本的形式流傳，故宮所藏為唯一存世真跡</div>
+        <div class="opt">(D)後人可從中了解懷素的交遊、師承，以及書寫時的構思和創作理念</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：(A)文末言每行第一字「墨色飽滿，漸寫漸乾，直到寫完行末最後一字」，可知每行起首蘸墨、墨色由濃漸淡，故觀者能由濃淡變化推想換行蘸墨的規律，正確。(B)字形怪奇是「興風作浪、幻化物象」的藝術想像，並非真「藉助神異力量」書寫。(C)文中只說狂草「多以摹本……流傳」，未斷言故宮藏本為「唯一存世真跡」。(D)〈自敘帖〉自述「出身、經歷、交遊」，文中未提及可了解其「師承」與「構思、創作理念」（反強調非即興、守法度，但未及師承）。故選 A。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">21.</span>依據上文，關於懷素〈自敘帖〉中所錄眾人詩作的價值，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)留存盛唐時藝文活動的珍貴剪影</div>
+        <div class="opt">(B)記錄當時不被人知的狂草書法家</div>
+        <div class="opt">(C)提供後人臨摹狂草的造型與布局</div>
+        <div class="opt">(D)揭示法度為浪漫得以穩定的憑藉</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：(A)眾人詩作描述懷素於圍觀下激情揮毫之景，「為八世紀的書法表演現場留下難得的紀錄」，正是盛唐藝文活動的珍貴剪影，正確。(B)懷素「二十餘歲即以草書聞名」、結交名公，並非「不被人知」。(C)詩作記錄的是表演情景與感受，無法供後人「臨摹造型布局」。(D)「法度為浪漫穩定之憑藉」是作者末段的論點，出於對書帖本身（墨色、結構）的分析，非「眾人詩作」的價值。故選 A。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">22–24 為題組</div>
+    <div class="passage">
+      <p><strong>甲詩（杜甫〈觀打魚歌〉）</strong></p>
+      <p>綿州江水之東津，魴魚鱍鱍色勝銀。漁人漾舟沉大網，截江一擁數百鱗。眾魚常才盡卻棄，赤鯉騰出如有神。潛龍無聲老蛟怒，迴風颯颯吹沙塵。饔子左右揮霜刀，鱠飛金盤白雪高。徐州禿尾不足憶，漢陰槎頭遠遁逃。魴魚肥美知第一，既飽歡娛亦蕭瑟。君不見朝來割素鬐，咫尺波濤永相失。</p>
+      <p>（鱠：細切的魚肉，同「膾」。）</p>
+      <p><strong>乙注（仇兆鰲《杜詩詳注》）</strong></p>
+      <p>（前八句）敘打魚事。魴魚味美，故漁人取之。眾魚、赤鯉、潛龍、老蛟，俱屬伴說。（後八句）復記魚鱠。鱠飛，言其薄；金盤，言其華；白雪高，言其潔且多；一句中含數義。禿尾、槎頭，亦屬伴說。盧注：此魚一經剖割，永與波濤相失，漁人能不見之而傷心乎？鍾云：數語可當一篇戒殺文。</p>
+      <p><strong>丙解（浦起龍《讀杜心解》）</strong></p>
+      <p>此詩從來誤會以魴為鱠，……今詳玩詩意，乃知作鱠者謂赤鯉，魴其陪襯也。前八句，敘打魚事，鱍鱍、數百，皆眾魚常才爾。赤鯉騰出，特筆以表之，乃是主句。後八句，志啖鱠事。鱠鯉堆盤，使人神旺，則凡禿尾、槎頭之類魴者，俱退舍矣。末再繳醒之，言魴魚固其美者，然當厭飫之餘，無復朵頤焉，況忍多戕物命乎？不見赤鯉就烹朝來之苦若是乎？</p>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">22.</span>下列關於甲詩的解讀，最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)「色勝銀」、「數百鱗」凸顯魴魚帶來可觀的收入</div>
+        <div class="opt">(B)「徐州」、「漢陰」襯托出「綿州」廚師的刀工佳</div>
+        <div class="opt">(C)「既飽歡娛亦蕭瑟」指出口腹之慾滿足後終難免悵然</div>
+        <div class="opt">(D)「咫尺波濤永相失」感嘆竭澤而漁將造成長遠的損失</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：(C)「既飽歡娛亦蕭瑟」謂飽食歡娛之後，反生蕭瑟之感，正點出口腹之慾滿足後的悵然（為下文戒殺、惜物作鋪墊），正確。(A)「色勝銀」「數百鱗」是寫魚之鮮美、漁獲之多與打魚的盛況，非言「收入可觀」。(B)「徐州禿尾」「漢陰槎頭」是以他處名魚陪襯魴魚（皆不足憶），非襯托綿州廚師刀工。(D)「咫尺波濤永相失」是嘆魚被割烹、永別江水的悲憫，屬戒殺惜生之意，非「竭澤而漁的長遠損失」。故選 C。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">23.</span>依據丙解，許多人解讀甲詩時所產生的誤解，主要是：</div>
+      <div class="opts">
+        <div class="opt">(A)誤以為名貴魴魚最適合做魚鱠</div>
+        <div class="opt">(B)不知鯉魚才是金盤魚鱠主角</div>
+        <div class="opt">(C)不了解赤鯉經烹煮之後會變苦</div>
+        <div class="opt">(D)錯認禿尾、槎頭與魴魚同類</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：丙解（浦起龍）明言「此詩從來誤會以魴為鱠，……乃知作鱠者謂赤鯉，魴其陪襯也」，指出世人誤把魴魚當成入鱠主角，實則金盤魚鱠的主角是赤鯉，故 (B) 正確。(A)正與丙解所糾正者相反。(C)「赤鯉烹煮變苦」誤解詩意，「朝來之苦」指赤鯉被烹的苦難（戕物），非味苦。(D)禿尾、槎頭是陪襯，與「以魴為鱠」的誤解無關。故選 B。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">24.</span>對於甲詩的詮釋，乙注、丙解說明相同的是：</div>
+      <div class="opts">
+        <div class="opt">(A)「禿尾」、「槎頭」皆意在陪襯魴魚</div>
+        <div class="opt">(B)「白雪高」、「堆盤」凸顯魚鱠味美</div>
+        <div class="opt">(C)魴魚之滋味鮮美，可供製作佳餚美饌</div>
+        <div class="opt">(D)不忍戕物，諷諫主政者不可魚肉百姓</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：(C)乙注言「魴魚味美，故漁人取之」，丙解亦言「魴魚固其美者」，二者皆肯定魴魚鮮美可作佳餚，說明相同，正確。(A)乙注以禿尾、槎頭陪襯「魴魚」；丙解則以禿尾、槎頭（之類魴者）陪襯「赤鯉魚鱠」，陪襯對象不同。(B)「白雪高」乙注釋為「潔且多」，「堆盤」是丙解語，分屬二家，非二者共同凸顯味美。(D)二注皆有戒殺惜物之意，但僅止於「不忍戕物」，並未「諷諫主政者勿魚肉百姓」。故選 C。</div>
+    </div>
+  </div>
+
+  <h3 class="sub">二、多選題</h3>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">25.</span><span class="multi">（多選）</span>下列各組「」內的詞，意義前後相同的是：</div>
+    <div class="opts">
+      <div class="opt">(A)昔者，仲尼「與」於蜡賓／夫子喟然嘆曰，吾「與」點也</div>
+      <div class="opt">(B)今歲春雪甚盛，梅花「為」寒所勒／不者，若屬皆且「為」所虜</div>
+      <div class="opt">(C)以其無禮於晉，且貳「於」楚也／此非孟德之困「於」周郎者乎</div>
+      <div class="opt">(D)問今是何世，「乃」不知有漢／「乃」知真人之興也，非英雄所冀</div>
+      <div class="opt">(E)臣聞吏議逐客，「竊」以為過矣／「竊」慕管夫人之墨竹，紙上生風</div>
+    </div>
+    <div class="ans">答案：BE</div>
+    <div class="exp">詳解：(B)兩「為」皆為介詞「被」（為寒所勒＝被寒氣抑制；為所虜＝被俘虜），相同。(E)兩「竊」皆為謙詞「私下、私自」，相同。故選 BE。(A)前「與」讀ㄩˋ，參與（參與蜡祭之賓）；後「與」讀ㄩˇ，讚許、贊同（贊同曾點），不同。(C)前「於」是「對於」（對晉無禮）；後「於」是「被」（被周郎所困），不同。(D)前「乃」是「竟然」（竟不知有漢）；後「乃」是「才」（才知真人之興），不同。故選 BE。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">26.</span><span class="multi">（多選）</span>下列文句畫底線的詞語，運用適當的是：</div>
+    <div class="opts">
+      <div class="opt">(A)自古以來，官商沆瀣一氣，貪贓枉法之事層出不窮</div>
+      <div class="opt">(B)談判桌上務必謹言慎行，以免授人以柄而遭受意外損失</div>
+      <div class="opt">(C)老張一再競標失利，老闆裁示將他調離現職，不次拔擢</div>
+      <div class="opt">(D)籃球校隊屢嘗敗績，今年秣馬厲兵，誓言贏下比賽，一雪前恥</div>
+      <div class="opt">(E)王經理發現錯誤後，立即調整方向，曲突徙薪，有效解決問題</div>
+    </div>
+    <div class="ans">答案：ABD</div>
+    <div class="exp">詳解：(A)「沆瀣一氣」指臭味相投、勾結為惡，用於官商勾結，恰當。(B)「授人以柄」指予人把柄、可乘之機，談判宜慎言以免授人以柄，恰當。(D)「秣馬厲兵」指餵飽馬、磨利兵器，喻積極備戰，用於校隊備戰雪恥，恰當。(C)「不次拔擢」指破格越級提拔（褒義），與「競標失利、調離現職」的貶降語境矛盾，誤用。(E)「曲突徙薪」指預先防範未然（彎曲煙囪、移走柴薪以防火），須用於事前防患；句中是「發現錯誤後才調整」，屬事後補救，與成語事前預防之義不合，誤用。故選 ABD。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">27.</span><span class="multi">（多選）</span>關於下文的寫作特色，分析適當的是：</div>
+    <div class="passage">
+      <p>次日晨起，復至峽，觀香爐紫烟，心動。僧曰：「至黃巖之文殊塔，瀑勢乃極。」杖而往，磴狹且多折，芒草割人面。少進，石愈嶔。白日蒸厓，如行熱冶中，微聞諸客皆有嗟嘆聲。既至半，力皆憊，遊者昏昏愁墮，一客眩思返。余曰：「戀軀惜命，何用遊山？且而與其死於床笫，孰若死於一片冷石也？」客大笑，勇百倍。頃之，躋其巔，入黃巖寺。少定，折而至前嶺，席文殊塔觀瀑。瀑注青壁下，雷奔海立，孤搴萬仞，峽風逆之，簾捲而上，忽焉橫曳，東披西帶。</p>
+      <div class="src">（袁宏道〈開先寺至黃巖寺觀瀑記〉）</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)藉「割」、「蒸」二字所引發的身體痛感，呈現攀爬時的艱辛</div>
+      <div class="opt">(B)在敘事寫景中插入對話，藉提問反映忘身以遂其志的生命態度</div>
+      <div class="opt">(C)對比客的退縮與作者的豪情，諷刺人以好遊為名而實不能涉險</div>
+      <div class="opt">(D)運用動詞的連續切換，捕捉瀑布在峽風作用之下瞬息多變的姿態</div>
+      <div class="opt">(E)以宗教空間的轉換為寫景主線，景隨步移，營造山林幽寂的禪意</div>
+    </div>
+    <div class="ans">答案：ABD</div>
+    <div class="exp">詳解：(A)「芒草割人面」「白日蒸厓，如行熱冶中」，藉「割」「蒸」之痛感與灼熱呈現攀爬艱辛，恰當。(B)藉與客對話「與其死於床笫，孰若死於一片冷石」，以反問凸顯忘身遂志的生命態度，恰當。(D)末段「注、奔、立、搴、捲、曳、披、帶」等動詞連續切換，捕捉瀑布受峽風吹拂而瞬息多變之姿，恰當。(C)作者以言語激勵客「勇百倍」共登絕頂，是同遊共勉，非「諷刺人不能涉險」。(E)文以登程歷險、登頂觀瀑為主線，重在險奇壯美與豪情，非「以宗教空間轉換為主線、營造幽寂禪意」。故選 ABD。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">28.</span><span class="multi">（多選）</span>文學除了以視覺接收，也會以聽覺感受。關於文學的聲音表現，敘述適當的是：</div>
+    <div class="passage">
+      <table>
+        <tr><th>表現方式</th><td>誦讀</td><td>口白</td><td>合樂而歌</td></tr>
+        <tr><th>詞句加工</th><td>音節</td><td>平仄</td><td>押韻</td></tr>
+      </table>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)元代雜劇中註明曲牌的文字可合樂而歌，穿插其間的口白不用押韻</div>
+      <div class="opt">(B)詞在宋代可合樂而歌，僅注重押韻；後世轉以誦讀為主，才講求平仄</div>
+      <div class="opt">(C)四言詩音節多為「二/二」，如「蒹葭/蒼蒼，白露/為霜」；五言詩音節多為「二/三」，如「飄飄/何所似，天地/一沙鷗」</div>
+      <div class="opt">(D)駢文雖以誦讀為主，但注重平仄相諧，如張李德和〈畫菊自序〉「人為萬物之靈，志有萬端之異」，前後句的二、四、六字平仄相對</div>
+      <div class="opt">(E)新月派的新詩講求韻律，有時會押「行內韻」─即一句內有兩個同韻字，如徐志摩〈再別康橋〉「是夕陽中的新娘」、「夏蟲也為我沉默」</div>
+    </div>
+    <div class="ans">答案：ACDE</div>
+    <div class="exp">詳解：(A)元雜劇曲牌（曲文）可合樂而歌、講究押韻，穿插的賓白（口白）以說白為主，不押韻，正確。(C)四言「蒹葭／蒼蒼」「白露／為霜」為二／二節奏；五言「飄飄／何所似」「天地／一沙鷗」為二／三節奏，正確。(D)駢文以誦讀為主、講求平仄相諧，「人為萬物之靈／志有萬端之異」第二、四、六字（為‧物‧靈／有‧端‧異，仄／平相對）平仄相對，正確。(E)新月派講韻律，「是夕陽中的新娘」（陽、娘同韻）、「夏蟲也為我沉默」（蟲、沉同韻ㄥ）為一句中兩同韻字的「行內韻」，正確。(B)詞合樂而歌不僅注重押韻，亦講求平仄（依詞調定聲律），且平仄並非「後世轉以誦讀才講求」，敘述有誤。故選 ACDE。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">29.</span><span class="multi">（多選）</span>關於樂曲的彈奏與聆聽，符合下文敘述的是：</div>
+    <div class="passage">
+      <p>甲、孔子學鼓琴於師襄子而不進。師襄子曰：「夫子可以進矣！」孔子曰：「丘已得其曲矣，未得其數也。」有間，曰：「夫子可以進矣！」曰：「丘已得其數矣，未得其意也。」有間，復曰：「夫子可以進矣！」曰：「丘已得其人矣，未得其類也。」有間，曰：「……必作此樂也，默然思，戚然而悵，以王天下，以朝諸侯者，其惟文王乎？」師襄子避席再拜曰：「善！師以為文王之操也。」（《韓詩外傳》）</p>
+      <p>乙、孔子鼓瑟，曾子、子貢側門而聽。曲終，曾子曰：「嗟乎！夫子瑟聲殆有貪狼之志，邪僻之行，何其不仁，趨利之甚。」子貢以為然，……以曾子之言告。子曰：「……丘鼓瑟，有鼠出游，狸見於屋，循梁微行，造焉而避，厭目曲脊，求而不得，丘以瑟淫其音，參以丘為貪狼邪僻，不亦宜乎！」（《韓詩外傳》）</p>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)聆聽者常將個人意念投射於樂曲，如子貢善經商，遂覺曲中有趨利之心</div>
+      <div class="opt">(B)聆聽者的體悟往往超出創作者原意，如孔子認為師襄子因詠文王而作曲</div>
+      <div class="opt">(C)聆聽者對樂曲的細究，可使體悟由技巧轉入意境，如孔子持續探索師襄子的樂曲</div>
+      <div class="opt">(D)彈奏者通常樂意聆聽者成為知音，如師襄子讚許孔子之見，孔子接受曾子的評論</div>
+      <div class="opt">(E)彈奏者心思可能自樂曲流露，如師襄子聽出孔子上進之心，曾子聽出孔子貪狼之志</div>
+    </div>
+    <div class="ans">答案：CD</div>
+    <div class="exp">詳解：(C)甲文孔子由「得其曲→得其數→得其意→得其人」層層深究，正是由技巧（曲、數）漸入意境（意、人），體悟最終指向文王，正確。(D)甲文師襄子「避席再拜」讚許孔子之見（樂於得知音）；乙文孔子聽到曾子批評後，坦然說明「鼠、狸」之事，接受並回應其評論，正確。(A)文中未言「子貢善經商」，是曾子先察覺貪狼之志、子貢附和，非子貢「因善商而覺趨利」。(B)甲文中作曲者本為文王，孔子是「聽出此曲所詠者為文王」，而非「師襄子因詠文王而作曲」，敘述錯置。(E)師襄子聽出孔子「漸進」固可，但「曾子聽出孔子貪狼之志」其實是誤聽（孔子實因見鼠狸而音變，非真有貪狼之志），故「彈奏者心思自樂曲流露」對乙文不成立。故選 CD。</div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">30–31 為題組</div>
+    <div class="passage">
+      <p>〈出師表〉違異了「表」的典型特質。全篇始於「臣亮言」，但這位說話的「臣」受劉備遺命：「若嗣子可輔，輔之，如其不才，君可自取」，其實具有廢立的權柄。文中十三次提及「先帝」，使「陛下」成了虛位，故「討賊興復之效」乃陛下「託」臣而非「命」臣。又此表也不以「誠惶誠恐，稽首頓首」結束，而是頗具生離死別意味的真情流露：「今當遠離，臨表涕泣，不知所云」，是以格外感人。（改寫自柯慶明〈「表」、「奏」作為文學類型之美感特質的研究〉）</p>
+      <p><strong>甲</strong>　表，下言於上，故須先曰「臣某言」，後曰「臣某誠惶誠恐，稽首頓首」。</p>
+      <p><strong>乙</strong>　今南方已定，兵甲已足，當獎率三軍，北定中原。庶竭駑鈍，攘除姦凶，興復漢室，還於舊都，此臣所以報先帝而忠陛下之職分也。至於斟酌損益，進盡忠言，則攸之、禕、允之任也。願陛下託臣以討賊興復之效，不效，則治臣之罪，以告先帝之靈。若無興德之言，則責攸之、禕、允等之慢，以彰其咎。陛下亦宜自課，以諮諏善道，察納雅言，深追先帝遺詔，臣不勝受恩感激。今當遠離，臨表涕泣，不知所云。（諸葛亮〈出師表〉）</p>
+      <p><strong>丙</strong>　陛下即祚，復蒙試用，遂受上將之任，統領二州，內參機事，實所不堪。……臣以區區之質，而當鐘鼎之任；以闇鈍之才，而奉明明之政。顧恩念責，亦臣竭節授命之秋也。謹條遵奉舊訓權時之宜十四事，奏如左，庶以蒸螢增明太陽，言不足採。（曹操〈陳損益表〉）（按：東漢建安元年，曹操迎漢獻帝至許都，受封司空，進呈此表。）</p>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">30.</span><span class="multi">（多選）</span>「表」是古代官員進言的媒介，自信與謙敬的聲音常並存表中。關於乙、丙文的敘述，適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)乙文推薦後起新秀擔當內政，並表示若識人不明願受責罰</div>
+        <div class="opt">(B)丙文勇於指出囿於舊訓之十四事應及時揚棄，以重振朝綱</div>
+        <div class="opt">(C)二文均感恩國君禮遇舊臣，在國家需要用人之時賦予重任</div>
+        <div class="opt">(D)二文均謙稱自己能力有限，但願意在當前時局中承擔使命</div>
+        <div class="opt">(E)二文均期許自己為朝廷效力，並盼國君充分授權以為後盾</div>
+      </div>
+      <div class="ans">答案：CD</div>
+      <div class="exp">詳解：(C)乙文「臣不勝受恩感激」「報先帝而忠陛下」感念知遇；丙文「陛下即祚，復蒙試用」「顧恩念責」亦感恩禮遇，二文皆於國家用人之際受任，正確。(D)乙文「庶竭駑鈍」自謙才劣；丙文「以區區之質」「以闇鈍之才」亦自謙能力有限，二文皆願於時局中承擔使命，正確。(A)乙文薦攸之、禕、允乃先帝舊臣（非「後起新秀」），且願受罰者是「討賊不效則治臣之罪」，非「識人不明」。(B)丙文是「遵奉舊訓、條陳權時之宜十四事」（依循並適時變通），非「指出十四事應揚棄」。(E)乙文願陛下「託臣以討賊」可謂盼授權，但丙文重在條陳建言、自謙「言不足採」，並未「盼國君充分授權」，故「二文均」不成立。故選 CD。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">31.</span><span class="multi">（多選）</span>甲文運用文體知識，深入解讀乙文表層文字下的聲音，若循此方式觀察丙文，關於乙、丙文違異「表」的典型特質，敘述適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)乙文屢言「先帝」，使「下言於上」的「上」並非唯一，以重申其輔政重任</div>
+        <div class="opt">(B)乙文以「臨表涕泣」取代表的常用套語，使老臣的稟告增添了父執輩的溫度</div>
+        <div class="opt">(C)丙文以「不堪」表達對數項要職難以抉擇的猶豫，也暗示朝廷全仰賴其支撐</div>
+        <div class="opt">(D)丙文以「蒸螢」對比「太陽」，暗諷國君之智遠不如己，流露恃才傲物的性格</div>
+        <div class="opt">(E)二文的進言口吻，雖減省部分常見的應酬詞語，但仍符合身為臣下應有的態度</div>
+      </div>
+      <div class="ans">答案：ABE</div>
+      <div class="exp">詳解：(A)甲文謂「表，下言於上」，乙文屢言「先帝」使「陛下」成虛位，等於「上」不只一人（陛下與先帝並存），藉以重申先帝託付的輔政重任，正確。(B)乙文以「臨表涕泣，不知所云」取代「誠惶誠恐，稽首頓首」的套語，流露生離死別之情、添父執輩般的溫度，正確。(E)二文皆減省部分應酬套語（如丙文不以套語起結），但「庶竭駑鈍」「以區區之質」「言不足採」等仍守臣下謙敬之態，正確。(C)丙文「實所不堪」是自謙難當重任（受任統領二州、內參機事），非「對數項要職難以抉擇」，亦無「朝廷全仰賴其支撐」之意。(D)「庶以蒸螢增明太陽，言不足採」是自謙己言如螢火之於太陽（微不足道），屬謙辭，非「暗諷國君智不如己、恃才傲物」。故選 ABE。</div>
+    </div>
+  </div>
+
+  <h2 class="part">第貳部分　混合題或非選擇題</h2>
+
+  <div class="group">
+    <div class="grouphead">32–36 為題組</div>
+    <div class="passage">
+      <div class="figure">〔圖／設計版面〕主題標語：「聽見　她的聲音」。旁附引言：「『聽見她的聲音』，不僅是在文本中發掘女性話語的紀錄，更在於理解女性能否主動發聲，或如何被表達、被建構。」「在文學與歷史的敘事中，女性的聲音長期被忽略、壓抑或誤讀……」</div>
+      <p><strong>甲</strong></p>
+      <p>〔歸有光，我認為〕三代王教修明，內外順治，「閨門之事皆可歌詠而傳道之」。所述雖「婦人女子之常，而事之至微者」，但「幽閑貞靜之德，隱然寓於其間，而足以章明王者之化」。可惜的是，此後女子在史傳作者眼中，必有「非平常之行」，乃能「著美名」於後世，導致女性「罕可紀述」，幾近銷聲匿跡。</p>
+      <p>下列三段節錄文字，都出自歸有光的作品：</p>
+      <p>〈項脊軒志〉：一日，大母過余曰：「吾兒，久不見若影，何竟日默默在此，大類女郎也？」比去，以手闔門，自語曰：「吾家讀書久不效，兒之成，則可待乎？」頃之，持一象笏至，曰：「此吾祖太常公宣德間執此以朝，他日汝當用之。」</p>
+      <p>〈先妣事略〉：有光七歲，與從兄有嘉入學。每陰風細雨，從兄輒留，有光意戀戀，不得留也。孺人中夜覺寢，促有光暗誦《孝經》，即熟讀，無一字齟齬，乃喜。</p>
+      <p>〈祭外姑文〉：昔吾亡妻，能孝於吾父母，友於吾女兄弟，知夫人（按：即外姑，指妻子的母親）之能教也；粗食之養，未嘗不甘，知夫人之儉也。</p>
+      <p><strong>乙</strong></p>
+      <p>作為一位母親，如果不選擇「你無理取鬧，我不睬你」，也不以打罵碎唸管束，那麼她所碰上的難題不但超乎想像，要處理的委屈恐怕也成倍增長。如果長輩在旁，複雜度往往更高。想耐心等待哭泣的雲朵飄去，接納他表達情緒的自由時，就會被貼上「怎麼都不教小孩？」「不教以後他長大很難控制」的標籤。我練習克制脾氣，盡可能耐心走過他們哭泣、踢東西等情緒。有時得忍耐譴責，背對著理所當然的教養方式，爭取時間讓孩子認識自己的負面情緒。看看內心湧動出多少黑色河流，在高大濃密的黑森林裡，試著踏出一條日光照得到的路徑。（改寫自李欣倫〈水面下〉）</p>
+      <p><strong>丙</strong></p>
+      <p>以前生活比較艱苦，小孩又多，養不活，很多人只好把女兒送給人家做媳婦仔。我們也不例外，七個女兒中除了最大的和最小的，其餘那五個都曾經送給別人養。第六個女兒養到四、五歲時，屘嬸婆又來強要我們把女兒送給她親戚，一直說：「她會疼她啦！她只有兩個兒子而已！」我先生只好又把女兒抱給他們。那麼多個女兒都是他抱給人背走的，我都不忍心，把頭轉走，不敢看。這個女兒真的是「媳婦仔王」，因為他們沒有生女兒，所以很疼愛她。但後來要她「作新娘」，沒想到她還是不肯，實在對不住。因為她和養兄沒有感情，不願意和他結婚。她養母很生氣，但養父親自來家裡跟我們說：「她已經和一個男的在交往，人家也打算來訂親了。那個男的我去探聽過，聽說很乖啦！既然不能在一起，就不要勉強。不然，像我這樣，就一輩子不幸福了。」她養母也是小時候養大的，「作新娘」後，兩個感情並不好。（改寫自曾秋美訪問整理《消失中的台灣阿嬤‧將女兒送養的阿母─曾林阿珠》）</p>
+    </div>
+
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">32.</span>歸有光的抒情散文中，有意識地留存了家族女性的聲音，而成為其特色，請回答下列問題：</div>
+      <div class="subq">（1）依據甲文所引三段文字，文中的「大母」、「孺人」、「夫人」對自己角色所擔負責任的認知，共通點是什麼？（占2分，作答字數：10字以內。）</div>
+      <div class="subq">（2）當代學者指出歸有光書寫女性，取材固然與後世史傳不同，但也有其所本。請依據上述的「我認為……」，說明：①他的取材有別於後世史傳的內容是什麼？　②他的特定標準是什麼？（占4分，作答字數：①、②各15字以內。）</div>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）教育栽培子孫。<br>（2）①取材女子日常生活的平凡小事。②幽閑貞靜之德，能章明王者教化。</div>
+      <div class="exp">詳解：<br>（1）大母（〈項脊軒志〉）期勉孫兒讀書成材、持象笏勉其登朝；孺人（〈先妣事略〉）半夜促有光暗誦《孝經》；夫人（〈祭外姑文〉）「之能教也」教養女兒。三者共通在「教育、栽培子孫（晚輩）」的責任認知。<br>（2）依甲文「我認為」一段：①後世史傳須有「非平常之行」方著美名，歸有光則取材「婦人女子之常，而事之至微者」，即<strong>取材女子日常生活的平凡小事</strong>。②其標準在於這些小事中「幽閑貞靜之德，隱然寓於其間，而足以章明王者之化」，即<strong>女子幽閑貞靜之德能彰明王者教化</strong>。作答方向：先扣「日常／平凡小事」對應取材之別，再扣「貞靜之德可章明王化」對應其標準，各15字內。</div>
+    </div>
+
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">33.</span>乙、丙文中，都存在面對社會觀念、習俗的難題，請回答下列問題：</div>
+      <div class="subq">（1）乙文提到的「理所當然」，指的是什麼？（占2分，作答字數：15字以內。）</div>
+      <div class="subq">（2）丙文的受訪者知道六女兒對「作新娘」的想法後，①有何反應？②此反應背後的原因為何？（占4分，作答字數：合計40字以內。）</div>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）長輩所主張的高壓控制方式。（或：打罵碎念管束。）<br>（2）①覺得很抱歉；②基於習俗約定或養父母對她的疼愛，應該嫁卻不肯嫁，所以很抱歉。</div>
+      <div class="exp">詳解：<br>（1）乙文「背對著理所當然的教養方式」，前文已點出該方式即「打罵碎唸管束」「不教以後很難控制」一類長輩主張的高壓控制管教，故「理所當然」指<strong>長輩慣行、視為當然的高壓管教方式</strong>。<br>（2）丙文受訪者（生母）得知六女兒不肯「作新娘」後，說「實在對不住」，①反應是<strong>覺得抱歉、過意不去</strong>；②原因在於：依當時習俗與養父母（媳婦仔王）對她的疼愛，女兒本「應該」嫁給養兄回報，卻因她與養兄沒感情而不肯，故生母感到歉疚。作答方向：先答「抱歉」，再扣「習俗約定／養家疼愛、本應嫁卻不嫁」說明歉意之由，合計40字內。</div>
+    </div>
+
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">34.</span>乙文的「我」、丙文的「六女兒」皆因自我的覺醒，而以具體行動勇敢挑戰傳統觀念。請回答下列問題：</div>
+      <div class="subq">（1）乙文的「我」，基於何種考量，因此而採取了什麼行動？（占4分，作答字數：合計40字以內。）</div>
+      <div class="subq">（2）丙文的「六女兒」，基於何種認知，因此而採取了什麼行動？（占4分，作答字數：合計30字以內。）</div>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）基於讓孩子學習認識自己的負面情緒，耐心陪伴孩子。（或：基於讓小孩有表達情緒的自由，承受譴責，對抗長輩高壓控制的教養方式。）<br>（2）基於婚姻要有感情基礎，不接受「作新娘」的安排。（或：基於與養兄沒有感情，拒絕與養兄結婚。）</div>
+      <div class="exp">詳解：<br>（1）乙文「我」考量要<strong>讓孩子有表達情緒的自由、學習認識自己的負面情緒</strong>，故採取「克制脾氣、耐心走過孩子的哭泣踢打、忍耐譴責、背對長輩理所當然的教養方式」之行動。作答方向：寫「考量＝給孩子認識／表達情緒的空間」＋「行動＝耐心陪伴、承受譴責、對抗高壓管教」，40字內。<br>（2）丙文六女兒認知到<strong>婚姻應以感情為基礎</strong>，而自己與養兄並無感情，故採取<strong>拒絕「作新娘」、不肯嫁給養兄</strong>的行動。作答方向：寫「認知＝婚姻須有感情／與養兄無感情」＋「行動＝拒嫁養兄」，30字內。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">35.</span>關於甲、乙、丙文所呈現的「她的聲音」，敘述最適當的是：（占2分，單選題）</div>
+      <div class="opts">
+        <div class="opt">(A)甲文中敘寫三位女性親屬的聲音各有用意，如「持笏」即暗喻大母為家中掌權者</div>
+        <div class="opt">(B)乙文是女性主動發聲，「黑色河流」、「黑森林」的比喻委婉傳達反抗傳統的不安</div>
+        <div class="opt">(C)丙文記錄受訪者及其記憶中他人的聲音，敘事的時間跨度大，事件場景未必其親歷</div>
+        <div class="opt">(D)三文皆呈現不同世代女性的聲音，代間隔閡雖不免形成對立，最終仍能找到平衡點</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：(C)丙文以受訪者（生母）口述為主，文中又轉述養父等人的話語，事件橫跨送養、長成、議婚等多年，時間跨度大，且部分情節（如養母與養兄相處）非其親歷，正確。(A)大母「持笏」是勉勵孫兒將來登朝任官（讀書成材），並非暗喻大母為「家中掌權者」。(B)「黑色河流」「黑森林」喻母親內心面對教養難題的幽暗、艱難與委屈，並非「反抗傳統的不安」。(D)三文呈現不同女性聲音不假，但乙、丙呈現的是對傳統的挑戰與委屈，未必皆「化解對立、找到平衡點」，概括過當。故選 C。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">36.</span>依據本題組所有資料，下列關於「她的聲音」被「聽見」的推論是否正確，最適當的研判是：（占2分，單選題）</div>
+      <div class="passage">
+        <p>①舊時代的女性常因社會限制而受到忽略，人們甚至視靜默不出聲為女性的特質。</p>
+        <p>②教育普及促使當代關注女性的聲音，女性的自我敘說往往比受訪紀錄更直擊人心。</p>
+        <p>③看重非平常之行的史傳使女性聲音難以真實呈現，當代口述歷史則可呈現多元的聲音。</p>
+      </div>
+      <div class="opts">
+        <div class="opt">(A)①、③皆正確，②無法判斷</div>
+        <div class="opt">(B)①、②皆無法判斷，③正確</div>
+        <div class="opt">(C)①錯誤，②無法判斷，③正確</div>
+        <div class="opt">(D)①正確，②錯誤，③無法判斷</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：①正確──導引文言女性聲音「長期被忽略、壓抑或誤讀」，甲文亦言女子「幽閑貞靜」、「罕可紀述」「銷聲匿跡」，可見舊時社會限制使女性受忽略、靜默被視為女性特質。③正確──甲文指後世史傳須「非平常之行」方著美名，致女性聲音難真實呈現；丙文為口述歷史，呈現受訪者與他人的多元聲音，二者對照，③成立。②無法判斷──本題組資料並未論及「教育普及」之因，也未比較「自我敘說」與「受訪紀錄」何者更直擊人心（乙為自述、丙為受訪，文本未作高下評斷），故無從判斷。綜上①③正確、②無法判斷，選 A。</div>
+    </div>
+  </div>
+</section>
+<section class="year" id="y114">
+  <h1 class="year-title">114 學年度學科能力測驗　國語文綜合能力測驗</h1>
+
+  <h2 class="part">第壹部分　選擇題</h2>
+  <h3 class="sub">一、單選題</h3>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">1.</span>下列「」內的字，讀音前後相同的是：</div>
+    <div class="opts">
+      <div class="opt">(A)「舁」出寶貨／吾生須「臾」</div>
+      <div class="opt">(B)切而「啗」之／「諂」詞令色</div>
+      <div class="opt">(C)「迤」邐而行／外「弛」內張</div>
+      <div class="opt">(D)若分「畛」域／暴「殄」天物</div>
+    </div>
+    <div class="ans">答案：A</div>
+    <div class="exp">詳解：(A)「舁」音ㄩˊ（抬舉）／「臾」音ㄩˊ，相同。(B)「啗」音ㄉㄢˋ（吃）／「諂」音ㄔㄢˇ，不同。(C)「迤」音ㄧˇ（迤邐，曲折綿延）／「弛」音ㄔˇ，不同。(D)「畛」音ㄓㄣˇ（界限）／「殄」音ㄊㄧㄢˇ（滅絕），不同。故選(A)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">2.</span>下列文句，完全沒有錯別字的是：</div>
+    <div class="opts">
+      <div class="opt">(A)辯論比賽上，辯士伶牙利齒能言善道</div>
+      <div class="opt">(B)老張刻意賣弄學問，反顯得矯柔造作</div>
+      <div class="opt">(C)科學交流會後，李同學覺得大有展獲</div>
+      <div class="opt">(D)他剽竊別人智慧，還恬不知恥地炫耀</div>
+    </div>
+    <div class="ans">答案：D</div>
+    <div class="exp">詳解：(A)「伶牙利齒」應作「伶牙俐齒」。(B)「矯柔造作」應作「矯揉造作」。(C)「大有展獲」應作「大有斬獲」。(D)「剽竊」、「恬不知恥」皆正確，無錯字。故選(D)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">3.</span>依據下文，□□內最適合填入的詞語依序是：</div>
+    <div class="passage">
+      <p>月亮從大大小小的雲朵裡照下來，就像是從厚薄不勻的□□□中滲出來的，滴到柏油路上，濃一塊，淡一塊，成了深深淺淺的□□。□□的城市。街上的人都那麼匆匆地趕路，各找各的營養。</p>
+      <div class="src">（聶華苓〈月光•枯井•三腳貓〉）</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)破海綿／皎潔／貪婪</div>
+      <div class="opt">(B)破海綿／青蒼／貧血</div>
+      <div class="opt">(C)舊報紙／青蒼／貪婪</div>
+      <div class="opt">(D)舊報紙／皎潔／貧血</div>
+    </div>
+    <div class="ans">答案：B</div>
+    <div class="exp">詳解：月光「厚薄不勻」「滲出來」「濃一塊，淡一塊」，最切合吸水後濃淡不均的「破海綿」，「舊報紙」無滲透意象，故第一空填「破海綿」。月光灑於柏油路呈青冷色調，宜用「青蒼」（青白冷色）而非明亮的「皎潔」。末句以「貧血」形容城市蒼白無生氣，呼應前文清冷孤寂、各自匆忙的氛圍，「貪婪」與情境不合。三空依序為「破海綿／青蒼／貧血」，故選(B)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">4.</span>丘成桐是知名數學家，下文將數學與文學並談，主要用意是強調：</div>
+    <div class="passage">
+      <p>《詩經》的「北風其涼」，假風以刺威虐；「雨雪霏霏」，因雪以愍征役─皆興發於此而義歸於彼。有深度的文學作品必須有「義」、有「比興」，數學亦如是。我們在尋求真知時，往往只能依循研究的大方向，憑著對大自然的感覺邁進，這種感覺因個人的修養而定。文學家為了描述最佳意境，不見得忠實描寫現象界。如賈島追究「僧推月下門」與「僧敲月下門」的區別，並不在乎所說的是不同的事實。數學家創造美好的理論，也不必依隨大自然的規律，只要邏輯推導沒有問題，就可以盡情發揮想像力。</p>
+      <div class="src">（改寫自丘成桐〈數學和中國文學的比較〉）</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)數學家若兼具文學修養，即可將寫作原理轉用於創造數學理論</div>
+      <div class="opt">(B)數學家雖可不依大自然規律，但無法如詩人般不忠實描寫現象</div>
+      <div class="opt">(C)數學家在論證有效下，可如詩人般馳騁想像，憑感覺創造理論</div>
+      <div class="opt">(D)數學家的意圖，如同「比興」言在此而意在彼，有待讀者解謎</div>
+    </div>
+    <div class="ans">答案：C</div>
+    <div class="exp">詳解：文意核心在「文學家不見得忠實描寫現象界」「數學家也不必依隨大自然的規律，只要邏輯推導沒有問題，就可以盡情發揮想像力」，並指出研究須憑「對大自然的感覺」邁進。(C)正合此旨：論證有效（邏輯無誤）的前提下，數學家可如詩人馳騁想像、憑感覺創造理論。(A)文中未言「兼具文學修養即可轉用寫作原理」，過度推論。(B)與原文相反，文意是數學家「也」可不忠實描寫現象，並非「無法如詩人」。(D)「比興」是用以說明文學「言在此意在彼」之例，並非說數學家意圖待讀者解謎，誤植焦點。故選(C)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">5.</span>下文　　　　　處，若要填入使文意前後連貫的文句，最適當的是：</div>
+    <div class="passage">
+      <p>吾聞之，六國合從，而辯說之材出；劉、項並世，而籌畫戰鬥之徒起；唐太宗欲治，而謨謀諫諍之佐來。此數輩者，方此數君未出之時，蓋未嘗有也。　　　　　。天下之廣，人物之眾，而曰果無材可用者，吾不信也。</p>
+      <div class="src">（王安石〈材論〉）</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)人君苟欲之，斯至矣</div>
+      <div class="opt">(B)古之人，於材有以教育成就之</div>
+      <div class="opt">(C)人之有異能於其身，猶錐之在囊</div>
+      <div class="opt">(D)後之在位者，蓋未嘗求其說而試之以實也</div>
+    </div>
+    <div class="ans">答案：A</div>
+    <div class="exp">詳解：前文舉三例說明──辯士、戰將、賢佐，在君主有所需求之前並不顯現，待君主「欲」用（合從、爭天下、欲治）才應運而出；可見人才之有無，繫於在上位者是否真心求才。故空格應承此意，作「人君苟欲之，斯至矣」（君主只要真想求才，人才就會到來），方能與下文「天下之廣……無材可用者，吾不信也」順理連貫。(B)轉入「教育成就」，與前文「需求即現」的邏輯不接。(C)「錐處囊中」喻才能終會顯露，與「待君欲而後出」的論點方向不同。(D)語意消極（在位者未嘗求才驗證），與下文肯定「必有材可用」的樂觀語氣相牴觸。故選(A)。</div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">6–8 為題組</div>
+    <div class="passage">
+      <p>深夜，斜臥床榻，隨手抽取一本小几上疊放的書漫讀助眠，已是長年習慣。書宜輕巧易掌握，內容勿過於深奧嚴肅，否則刺激興奮，反失效果。那夜，從書堆抽出體積特小的日本岩波書店口袋型書，曾閱讀過部分而未竟，書頁間夾著一張書籤，姑且從有書籤的那頁讀起來。翻閱兩三頁後，忽有一張小小的短箋滑下，上面印著淺淺好看藍紫色的鉛印字：</p>
+      <div class="figure">〔紙片文字〕山笑─根據《廣辭苑》。俳句的季節語。謂眾樹一齊吐芽的春季華麗景致。相對的，「山眠」指枯槁失卻精采的山，「山粧」則是被紅葉裝扮的山，各為冬、秋季節語。見於北宋畫家、兼山水畫理論家郭熙的「四時山」。《廣辭苑》雖未採入，但青青的夏季的山是「山滴」。</div>
+      <p>這幾行文字與我手中捧讀的書全不相關。把紙片反過來看，正中央印著岩波書店新印製的辭典《廣辭苑》書脊樣本，原來正面文字是為第五版《廣辭苑》做的廣告。</p>
+      <p>廣告何以題為「山笑」，又引用郭熙「四時山」的字句呢？根據《廣辭苑》，「山笑」一詞，是俳句（日本古典短詩）的季節語，典出於北宋郭熙的《山水訓》。按捺不住好奇，索性走到書房去查究。《山水訓》的原文是這樣的：「真山水之煙嵐，四時不同。春山淡冶而如笑，夏山蒼翠而如滴，秋山明淨而如粧，冬山慘淡而如睡。」雖然日文廣告詞引述的文字，把原文的「如笑」、「如滴」、「如粧」、「如睡」改為「山笑」、「山滴」、「山粧」、「山眠」，以適合其語言習慣，且文章次序也略有變動，但郭熙的絕妙比喻，卻被生動地化為一則含帶商業性質的文字裡，不得不令人佩服！至於在四季不同山色中擇取「山笑」為題，從我正在閱讀的書印刷發行時間推斷，應是配合此書是春季版的效果，也是神來之筆。</p>
+      <p>日本的文士不僅寫作漢詩文，即使和歌、俳句也深受中國文化影響，這段廣告詞可以為證。查得這些來龍去脈，我心中釋然，雖則睡意全消，卻經驗了一次愉悅的失眠。</p>
+      <div class="src">（改寫自林文月〈山笑〉）</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">6.</span>有關書中紙片訊息的解讀，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)為目前正在閱讀之書的廣告文案</div>
+        <div class="opt">(B)《廣辭苑》收錄俳句四季的季節語詞條</div>
+        <div class="opt">(C)以「山笑」為廣告主題，是依循季節的順序</div>
+        <div class="opt">(D)《廣辭苑》對季節語的解釋，和《山水訓》不完全相同</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：紙片把《山水訓》原文「如笑、如滴、如粧、如睡」改為「山笑、山滴、山粧、山眠」，文字與次序皆略有變動，故(D)「兩者解釋不完全相同」正確。(A)紙片是《廣辭苑》辭典的廣告，並非作者「正在閱讀之書」的廣告（反面才印《廣辭苑》書脊）。(B)紙片明言「山滴」為《廣辭苑》「雖未採入」者，可見並非四季季節語都被收錄，敘述不全。(C)取「山笑」為題是配合此書「春季版」發行的效果，並非依四季順序排列，故誤。故選(D)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">7.</span>文末作者說自己「經驗了一次愉悅的失眠」，最可能的原因是：</div>
+      <div class="opts">
+        <div class="opt">(A)受到廣告的吸引而渴望讀完此書</div>
+        <div class="opt">(B)俳句優美典雅文詞讓人陶醉不已</div>
+        <div class="opt">(C)掘發郭熙的文句化用於廣告之妙</div>
+        <div class="opt">(D)能查證俳句發展脈絡而感到驕傲</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：作者好奇查究後，發現日文廣告把北宋郭熙《山水訓》的絕妙比喻巧妙化用為商業廣告詞，「不得不令人佩服」，並讚其取「山笑」為題是「神來之筆」；查明這段中日文化交流的來龍去脈，使他「心中釋然」而「愉悅」。故(C)「掘發郭熙文句化用於廣告之妙」最切合。(A)文中作者睡意全消是因好奇求知而非渴望讀完該書。(B)愉悅來自查證化用之妙，非單純陶醉於俳句文詞。(D)作者重在「釋然」「佩服」，文中無「驕傲」之意。故選(C)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">8.</span>某籤詩占卜遊戲APP受到上文啟發，與文具福氣包合作，擬印製如右上圖的祝福卡片置入包中，　　　　內最適合選用的詩句是：</div>
+      <div class="figure">〔圖〕一張「籤詩占卜遊戲APP」的祝福卡片，上方標示「滿分上上籤」，中央留有方框供填入籤詩。</div>
+      <div class="opts">
+        <div class="opt">(A)欲去長江水闊茫，行船把定未遭風。戶內用心再作福，看看魚水得相逢</div>
+        <div class="opt">(B)蛩吟唧唧守孤幃，千里懸懸望信歸。等得榮華公子到，秋冬括括雨霏霏</div>
+        <div class="opt">(C)綠柳蒼蒼正當時，任君此去作乾坤。花果結實無殘謝，福祿自有慶家門</div>
+        <div class="opt">(D)八十原來是太公，看看晚景遇文王。目下緊事休相問，勸君且守待運通</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：卡片標明「滿分上上籤」，須選通篇吉慶、無波折憂慮的籤詩。(C)「綠柳蒼蒼正當時」象徵生機正盛，「花果結實無殘謝」「福祿自有慶家門」全句皆為圓滿吉祥，最切合「上上籤」。(A)有「未遭風」「再作福」，尚須努力求成，非全吉。(B)「守孤幃」「望信歸」「雨霏霏」帶守候孤寂、淒清之意，屬下下之兆。(D)「目下緊事休相問」「且守待運通」暗示時機未至、須再等待，非當下圓滿。故選(C)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">9–10 為題組</div>
+    <div class="passage">
+      <p>甘蔗是煉糖原料。溫暖潮濕的臺灣適合甘蔗生長，元朝汪大淵《島夷志略》即有「釀蔗漿為酒」的記載。荷蘭占領臺灣後，引進製糖技術，將成品銷往日本。日本因地理環境，長期以來大量依賴外國的進口糖。日治時期，臺灣總督府積極推動糖業現代化，成立新式製糖廠。發達的糖業帶動了甜點、煉乳相關產業的發展。現今頗受歡迎的日本明治巧克力，其製造商「明治製菓」，其實創立於臺灣。</p>
+      <p>市面上常見的甘蔗，有供榨汁用的白甘蔗與可直接啃食的紅甘蔗。啃甘蔗在焦桐眼中，是複雜的口腔運動。《晉書》載名士顧愷之「每食甘蔗，恆自尾至本，人或怪之。云：『漸入佳境』。」余光中〈埔里甘蔗〉認為吃甘蔗：「無論是倒啖或者順吃／每一口都是口福／第一口就咬入了佳境／卻笑東晉的名士／嚼來還是太拘謹。」同時分享心得：「而真要啖得痛快／就務必冰得徹底／嚐到那樣的甜頭，幾乎／捨不得吐掉渣子／直到嚥最後的一口／還舔著黏黏的手指頭／像剛斷奶的孩子。」</p>
+      <p>大伙一起啃甘蔗曾是許多人共同的回憶。洪愛珠在〈蘆洲老區涼水兩味〉中，憶起幼時家族老小並肩而坐啃甘蔗，覺得「於齒間碾緊，吮汁，樂呵呵吐出一碗渣來，是一種粗爽樸素的消遣。」但現在如果突然想啃，也不易買到。因而不禁說道：「時間這躡步之賊，是如此將一個許多人啃甘蔗的社會，置換成甘蔗難尋的社會。」</p>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">9.</span>根據上文，關於甘蔗食用與糖業發展，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)根據文獻記錄，元代即已種植甘蔗並熬蔗漿為糖</div>
+        <div class="opt">(B)臺灣製糖工業濫觴於日治時期，生產的糖銷往日本</div>
+        <div class="opt">(C)「明治製菓」創立於臺灣，以進口糖為原料生產巧克力</div>
+        <div class="opt">(D)日本積極在殖民地推動糖業現代化，期能解決對進口糖的依賴</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：日本長期依賴進口糖，日治時期臺灣總督府（日本殖民政府）在臺積極推動糖業現代化、設新式製糖廠，意在解決對進口糖的依賴，故(D)正確。(A)《島夷志略》載的是「釀蔗漿為酒」而非「熬蔗漿為糖」，且未言「種植」。(B)臺灣製糖早在荷蘭時期即引進技術並銷日，非「濫觴於日治時期」。(C)文中只說「明治製菓」創立於臺灣，並未交代其以進口糖為原料，屬無中生有。故選(D)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">10.</span>關於文中引述眾人吃甘蔗的經驗，敘述不適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)由顧愷之與時人對話可知，倒吃甘蔗並不是當時常見的吃法</div>
+        <div class="opt">(B)余光中與顧愷之看法不同，認為順吃或倒啖，無害甘蔗甜美</div>
+        <div class="opt">(C)余光中以剛斷奶的孩子為喻，流露的情懷與洪愛珠的躡步之賊相同</div>
+        <div class="opt">(D)洪愛珠陳述啃甘蔗時口腔中進行的連續動作，呈現焦桐所謂的複雜</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：本題選「不適當」者。(C)余光中以「剛斷奶的孩子」舔手指頭為喻，流露的是啖蔗痛快、童趣可愛的滿足之情；洪愛珠「躡步之賊」則感慨時間悄悄偷走了往昔啃甘蔗的群體記憶，是悵惘失落之情，二者情懷並不相同，故(C)不適當，為答案。(A)「人或怪之」表示時人覺得倒吃奇怪，可見非常見吃法，正確。(B)余光中「無論倒啖或順吃／每一口都是口福」確與顧愷之「漸入佳境」之講究不同，正確。(D)洪愛珠寫「於齒間碾緊，吮汁，吐出渣來」的連續口腔動作，正呼應焦桐所謂「複雜的口腔運動」，正確。故選(C)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">11–12 為題組</div>
+    <div class="passage">
+      <p>論小人者，必論其心。小人庸多善事，其心未有無所為而為者。若徒論外事人品真偽，學術邪正，幾不可辨矣。論君子者，又不當徒論其心，心雖純正，而行事偶失，亦即是過。故論小人以心者，所以防閑小人之法；論君子以事者，所以造就君子之方。</p>
+      <div class="src">（魏禧《魏叔子日錄》）</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">11.</span>關於「君子行事」，下列最符合上文觀點的是：</div>
+      <div class="opts">
+        <div class="opt">(A)縱有疏失也不易察覺</div>
+        <div class="opt">(B)必然具有良善的動機</div>
+        <div class="opt">(C)經常招致小人的詆毀</div>
+        <div class="opt">(D)能引領世風正向發展</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：文中「論君子者……心雖純正，而行事偶失，亦即是過」，前提是君子本來「心純正」（動機良善），只是若行事偶有失誤也算過錯。可見作者認定君子行事必出於良善的動機，故(B)正確。(A)文意正相反，強調君子之過（行事偶失）應被檢視，非「不易察覺」。(C)(D)文中均未論及，屬無中生有。故選(B)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">12.</span>依據上文，「論小人者，必論其心」旨在告訴讀者：</div>
+      <div class="opts">
+        <div class="opt">(A)小人也有心存善念的可能</div>
+        <div class="opt">(B)不可被小人的作為所蒙蔽</div>
+        <div class="opt">(C)小人無目標的行事易壞事</div>
+        <div class="opt">(D)必須致力讓小人改邪歸正</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：文中說小人「庸多善事」，但「其心未有無所為而為者」（其善行皆別有所圖），若只看外在作為（外事人品、學術邪正）便「幾不可辨」，故須察其心、勿被表象迷惑。「論小人以心者，所以防閑（防範）小人之法」，正是提醒讀者不可被小人的善行表象所蒙蔽，故(B)正確。(A)小人之「善事」是「有所為而為」，並非真正心存善念，誤解文意。(C)文中強調的是小人「行事皆有所圖」而非「無目標」。(D)文旨在「防閑」（防範辨識），非在「教化使其改邪歸正」。故選(B)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">13–14 為題組</div>
+    <div class="passage">
+      <p>〔甲〕現在流行區分E人、I人。不只我們透過MBTI認識自己或他人的性格，動漫遊戲和歷史人物也有MBTI，例如有人說李白是ENFP。</p>
+      <div class="figure">〔表〕MBTI（邁爾斯‒布里格斯性格類型）四向度對照：<br>你的關注取向──E：樂於加入群體活動，大方分享看法，成為眾人的焦點。／I：喜歡獨處的自在，傾向保留內心的想法，少與陌生人談話。<br>你習慣的資訊──S：注重實用思維，偏好具體的指引與實踐的細節。／N：擅長抽象思考，用簡要的語言掌握概念與大方向。<br>你做決定的方式──T：在乎原則、公理、正義、倫常，對事不對人。／F：重視和諧、體諒，常把人們的情緒納入處事的考量。<br>你的生活態度──J：目標導向，希望一切在掌控中，按部就班照計畫實現。／P：保持開放的選擇，隨著現況調整，能接受意想不到的改變。</div>
+      <p>〔乙〕MBTI以四個向度勾勒人的性格，每個向度都有一組對立型態。如果只取這個框架簡單易記的優點，拿它來分析古人，是可以提高識別度。古人也有類似的思維。例如司馬遷的父親曾說「儒家」是「博而寡要，勞而少功，是以其事難盡從。然其序君臣父子之禮，列夫婦長幼之別，不可易也。」而「道家」則是「與時遷移，應物變化，立俗施事，無所不宜，指約而易操，事少而功多。」他把這兩家當成性格互異者，若參照MBTI，他心目中的儒家性格是　　　成分較多，道家性格則　　　較明顯。</p>
+      <p>〔丙〕但若從《論語》、《孟子》找句子，有符合S的　①　，也有符合N的　②　；有符合T的　③　，也有符合F的　④　。可見這種框架固然可提高識別度，但也可能遮蔽原本多元的面向。</p>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">13.</span>乙若依上文MBTI研判，兩處　　　內依序應是：</div>
+      <div class="opts">
+        <div class="opt">(A)ST／NP</div>
+        <div class="opt">(B)SF／NT</div>
+        <div class="opt">(C)TJ／FP</div>
+        <div class="opt">(D)FJ／TP</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：依司馬談所述判別兩家性格。儒家「序君臣父子之禮，列夫婦長幼之別，不可易也」──重具體的倫理規範、不可變易，對應S（注重實踐細節）與J（按部就班、目標導向、有定規）；故儒家「ST」或「SJ」傾向。道家「與時遷移，應物變化，立俗施事，無所不宜」「指約而易操」──隨現況彈性調整、把握大方向概念，對應N（抽象、掌握大方向）與P（開放、隨現況調整）；故道家「NP」傾向。兩空依序為「ST／NP」，故選(A)。其餘選項與「儒重具體守規、道重抽象應變」的對比不符。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">14.</span>依上文MBTI，丙的舉證，不適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)①五畝之宅，樹之以桑，五十者可以衣帛矣；雞豚狗彘之畜，無失其時，七十者可以食肉矣</div>
+        <div class="opt">(B)②政者，正也。子帥以正，孰敢不正</div>
+        <div class="opt">(C)③鄉愿，德之賊也</div>
+        <div class="opt">(D)④理義之悅我心，猶芻豢之悅我口</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：本題選「不適當」者。①需符合S（具體、實踐細節）：(A)列舉五畝之宅、桑、雞豚狗彘等具體農事數字，正合S，恰當。②需符合N（抽象、掌握大方向）：(B)「政者，正也」以簡要概念界定為政之本，合N，恰當。③需符合T（在乎原則公理、對事不對人）：(C)「鄉愿，德之賊也」嚴判是非、不徇人情，合T，恰當。④需符合F（重和諧體諒、納入情感）：(D)「理義之悅我心，猶芻豢之悅我口」講的是理義使心愉悅、近乎T所重之原則義理，並非以「體諒他人情緒、重視和諧」的F為核心，故用以舉證F並不適當，為答案。故選(D)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">15–19 為題組</div>
+    <div class="passage">
+      <p>對三國歷史稍有了解的人都知道赤壁之戰，然而赤壁最初在李白、杜甫詩中，不過是一個地名。「折戟沉沙鐵未銷，自將磨洗認前朝。東風不與周郎便，銅雀春深鎖二喬。」杜牧這首〈赤壁〉最早將赤壁之戰與銅雀臺連結，並賦予「赤壁」具體的形象與情感。「赤壁」自此取代銅雀臺，支配了人們對三國的想像，直至今天。</p>
+      <p>〈赤壁〉開篇看似平直，卻涵藏深刻。眼前古戟因經歷實戰而折斷，「折」字傳達出戰爭的暴力。杜牧磨洗戟，並非如兵士般用以傷敵，而是為辨認前朝。於是，戟由「武」的工具變成了「文」的載體。詩的後半藉「東風」引入虛設的情境：若周瑜未得到偶然的助力，二喬姊妹將被魏俘虜而禁錮在銅雀臺。首句的未銷之「鐵」，在末句做為囚禁二喬的鐵鎖重現。「春深」表示草木茂盛，與「折戟」所象徵的受挫欲望，形成對比。〈赤壁〉為杜牧在黃州任官時所寫，以磨洗折戟，強調了與歷史的相遇是個人性的，通過與古物直接接觸而實現。</p>
+      <p>蘇軾被貶黃州，留下前後〈赤壁賦〉、〈念奴嬌•赤壁懷古〉等影響深遠的名作，標誌了「赤壁」建構過程的第二個關鍵時刻。</p>
+      <p>〈赤壁賦〉中，蘇子吟誦的〈月出〉與扣舷所歌的「望美人兮天一方」，傳達了求而不得的情思。歌詩裡的悲愁渴望，削弱了「飲酒樂甚」的稱述。不過蘇子並未意識到這點，反歸咎於吹簫客的悲音，因而發出「何為其然也」的扣問。客在回答中引述〈短歌行〉詩句，又接連提出問題。客雖未明言曹操橫槊賦詩所賦的就是〈短歌行〉，卻在赤壁之戰與曹操此詩間，建立起含蓄的關聯。作者蘇軾通過客，為〈短歌行〉標示了一個具體的創作時空，並從此左右後人對此詩的解讀。</p>
+      <p>客對赤壁之遊提供了與蘇子截然不同的視角，先前①「凌萬頃之茫然、羽化登仙」的浪漫描寫，被他成功地一一否認。面對客的反駁，蘇子先②以莊子式的相對論回應「羨長江之無窮」，再申明清風明月，他與客可以取之、用之、享受之。但它們同樣需要一個感受主體才得以存在（耳得之而為聲，目遇之而成色），而且被主體的感受塗上了主觀色彩。故山水之美不過是心境的反映。由此推論，蘇子在賦文開篇所感受到的一派空明飄逸，亦是蘇子自身的延伸。</p>
+      <p>〈赤壁賦〉中蘇子萬物終歸不變的議論，若對照〈短歌行〉「明明如月，何時可掇？憂從中來，不可斷絕」，便帶出一層新的涵義：個人生命終期於盡，不像長江明月永恆，唯一能使之永恆的是歌詩文字。文字將一世梟雄對應於某個轉瞬即逝的困局而生發的憂思，塑造為一篇經久的藝術作品，在曹操和他的水軍艦隊灰飛煙滅後，依然感動著千載之後的人們。於是，在曹操釃酒臨江而賦詩的形象中，我們看到了飲酒作歌的蘇子與創作〈赤壁賦〉的蘇軾。蘇、曹二人的受挫，並不有損其文學創造的偉大。</p>
+      <div class="src">（改寫自田曉菲《赤壁之戟》）</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">15.</span>下列敘述，最符合本文對杜牧〈赤壁〉一詩意象解讀的是：</div>
+      <div class="opts">
+        <div class="opt">(A)「戟」被賦予殺敵之外的作用，呈現了文武交疊的影像</div>
+        <div class="opt">(B)「鐵未銷」暗示戰事慘烈，並隱喻赤壁之戰的影響深鉅</div>
+        <div class="opt">(C)「東風」喻生命的復甦，意謂二喬在銅雀臺享受新生活</div>
+        <div class="opt">(D)「銅雀」指銅雀臺，藉空間的閉鎖以暗示政治權力轉移</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：文中說杜牧磨洗戟「並非如兵士般用以傷敵，而是為辨認前朝」，使「戟由『武』的工具變成了『文』的載體」，故(A)「戟被賦予殺敵之外的作用，呈現文武交疊」最切合。(B)文中「未銷之鐵」在末句重現為「囚禁二喬的鐵鎖」，並非暗示戰事慘烈或影響深鉅。(C)文中「東風」是引入虛設情境的假設，「春深」與受挫欲望形成對比，並無「二喬享受新生活」之意。(D)文中「銅雀」象徵二喬被俘禁錮，未談「政治權力轉移」。故選(A)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">16.</span>下列敘述，最符合本文對杜牧〈赤壁〉寫作特色說明的是：</div>
+      <div class="opts">
+        <div class="opt">(A)結合銅雀臺的典故，首開以赤壁之戰入詩的風氣</div>
+        <div class="opt">(B)透過特寫古兵器戟，寄託以文治取代武事的理想</div>
+        <div class="opt">(C)藉東風興發想像，隱含人未必是歷史成敗的關鍵</div>
+        <div class="opt">(D)經由磨洗動作暗示真相難明，並批判梟雄的野心</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：詩後半藉「東風」引入虛設情境──若無東風（偶然的助力），周瑜未必能勝，二喬將被俘；可見成敗繫於偶然，「人未必是歷史成敗的關鍵」，故(C)正確。(A)文中說杜牧「最早將赤壁之戰與銅雀臺連結」，但赤壁早在李白、杜甫詩中已是地名，並非「首開以赤壁之戰入詩」。(B)戟由武轉文是說「與歷史的個人性相遇」，並非寄託「以文治取代武事」的政治理想。(D)磨洗是為「辨認前朝」、強調個人與古物的接觸，文中並無「批判梟雄野心」之意。故選(C)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">17.</span>依據上文，客在〈赤壁賦〉中扮演的角色，說明最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)帶出曹操詩句，建構一世梟雄形象</div>
+        <div class="opt">(B)照見蘇子欲求，提出質疑引發反思</div>
+        <div class="opt">(C)對照古今，揭示鐘鼎山林的人生領悟</div>
+        <div class="opt">(D)開展想像，呈顯空明飄逸的主體心境</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：文中客「提供了與蘇子截然不同的視角」，將蘇子先前「凌萬頃之茫然、羽化登仙」的浪漫描寫「一一否認」，並「接連提出問題」，逼使蘇子反思並回應。故客的角色是照見、揭露蘇子內心的渴望（求而不得的欲求），提出質疑引發反思，(B)正確。(A)帶出曹操詩句只是客之言的一部分，非其核心功能。(C)「鐘鼎山林」（出仕與隱逸之抉擇）非本文論旨。(D)「空明飄逸」是蘇子（非客）開篇的主體心境，且文中言此乃「蘇子自身的延伸」。故選(B)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">18.</span>上文畫線處如欲引述〈赤壁賦〉原文為論據，是否適當的研判是：</div>
+      <div class="subq">①挾飛仙以遨遊，抱明月而長終。知不可乎驟得。</div>
+      <div class="subq">②且夫天地之間，物各有主，苟非吾之所有，雖一毫而莫取。</div>
+      <div class="opts">
+        <div class="opt">(A)①、②皆適當</div>
+        <div class="opt">(B)①適當，②不適當</div>
+        <div class="opt">(C)①不適當，②無法判斷</div>
+        <div class="opt">(D)①無法判斷，②不適當</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：畫線①處談「客成功否認蘇子先前『凌萬頃之茫然、羽化登仙』的浪漫描寫」，即點出那種飄然成仙之想「求而不得」。原文「挾飛仙以遨遊，抱明月而長終，知不可乎驟得」正是承認飛仙長終之願不可遽得，恰可作論據，①適當。畫線②處談「蘇子先以莊子式的相對論回應『羨長江之無窮』」，重點在「變與不變」的相對辯證；而「物各有主，苟非吾之所有，雖一毫而莫取」講的是「取與不取」的義利之分，與「相對論回應長江無窮」並不對應，故引以為據②不適當。故選(B)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">19.</span>關於杜牧與蘇軾的赤壁書寫，最符合上文觀點的是：</div>
+      <div class="opts">
+        <div class="opt">(A)皆在歌詠前代詩人的同時，重疊自身影像以寄託心志</div>
+        <div class="opt">(B)皆對歷史事件賦予個人想像，而將赤壁轉變為文學意象</div>
+        <div class="opt">(C)均拼貼片斷訊息以進行歷史想像，重現赤壁之戰發生場景</div>
+        <div class="opt">(D)均透過人與自然的對比，凸顯文學書寫對生命有限的突破</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：全文主旨在說明「赤壁」如何由一個地名，經杜牧、蘇軾的書寫被「賦予具體形象與情感」「建構」為文學意象。二人都對赤壁這一歷史事件加入個人的想像與情思，使赤壁成為文學意象，故(B)最符合。(A)二人歌詠的是赤壁之戰／曹操，而非「歌詠前代詩人」，且「重疊自身影像」主要就蘇軾而論。(C)文中強調的是「個人性的相遇與想像」，而非「重現戰爭發生場景」。(D)「對生命有限的突破（以歌詩文字使之永恆）」主要是蘇軾段落的論點，並非杜牧、蘇軾「均」如此。故選(B)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">20–21 為題組</div>
+    <div class="passage">
+      <p>廳壁不宜太素，亦忌太華。名人尺幅，自不可少，但須濃淡得宜，錯綜有致。予謂裱軸不如實貼；軸慮風起動搖，損傷名跡，實貼則無是患，且覺大小咸宜也。實貼又不如實畫，「何年顧虎頭，滿壁畫滄洲」自是高人韻事。予齋頭偶仿此制，而又變幻其形，良朋至止，無不耳目一新，低回留之不能去者。</p>
+      <p>因予性嗜禽鳥，而又最惡樊籠，二事難全，終年搜索枯腸，一悟遂成良法。乃於廳旁四壁，倩四名手，盡寫著色花樹，而繞以雲煙，即以所愛禽鳥，蓄於虯枝老幹之上。畫止空跡，鳥有實形，如何可蓄？曰：不難，蓄之須自鸚鵡始。從來蓄鸚鵡者必用銅架，即以銅架去其三面，止存立腳之一條，並飲水啄粟之二管。先於所畫松枝之上，穴一小小壁孔，後以架鸚鵡者插入其中，務使極固，庶往來跳躍，不致動搖。松為著色之松，鳥亦有色之鳥，互相映發，有如一筆寫成。</p>
+      <p>良朋至止，仰觀壁畫，忽見枝頭鳥動，葉底翎張，無不色變神飛，詫為仙筆；乃驚疑未定，又復載飛載鳴，似欲翱翔而下矣。諦觀熟視，方知個裡情形，有不抵掌叫絕，而稱巧奪天工者乎？</p>
+      <div class="src">（節錄自李漁《閒情偶寄•廳壁》。顧虎頭：東晉畫家顧愷之。滄洲：古稱隱士居住的地方。）</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">20.</span>關於上文對廳堂壁面的設計，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)風格極簡或華麗皆可接受，但不能缺少名人書畫作品</div>
+        <div class="opt">(B)書畫貼於壁面以免風吹損傷，且可依喜好來裁切尺寸</div>
+        <div class="opt">(C)將滄洲直接繪於廳堂壁面，藉此懷念當年相識的舊友</div>
+        <div class="opt">(D)邀請名家實畫景物於壁面，並融入個人喜好選擇題材</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：作者主張「實貼又不如實畫」，於廳旁四壁「倩四名手（名家）盡寫著色花樹」，並因「性嗜禽鳥」而選以禽鳥（鸚鵡）為題材，正是「邀名家實畫於壁，並融入個人喜好選材」，故(D)正確。(A)文首明言「廳壁不宜太素，亦忌太華」，並非「極簡或華麗皆可」。(B)「實貼大小咸宜」是說貼軸便於配合壁面大小，並非「依喜好裁切（損傷）書畫」。(C)「滿壁畫滄洲」是引顧愷之典故說明「實畫」之高雅，並非真畫滄洲懷念舊友。故選(D)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">21.</span>根據上文朋友抵掌稱「巧奪天工」的原因，最可能是：</div>
+      <div class="opts">
+        <div class="opt">(A)觀賞繞以雲煙的花樹與鸚鵡，對畫壁的開創之舉驚為仙筆</div>
+        <div class="opt">(B)肯定主人的創意，既將花樹繪於壁面，又打造鸚鵡的樂園</div>
+        <div class="opt">(C)驚嘆虛實相映的樹林與鸚鵡，理解裝置方法後方恍然大悟</div>
+        <div class="opt">(D)發現裝置能操控鸚鵡，使其動靜自如，顯現主人深知鳥性</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：朋友先「忽見枝頭鳥動……詫為仙筆」（驚為畫中之鳥竟動，虛實相映），再「諦觀熟視，方知個裡情形（看出是真鸚鵡藏架於畫松上的巧妙裝置）」後，才「抵掌叫絕，稱巧奪天工」。可見讚嘆的關鍵在於「驚嘆虛實相映、理解裝置方法後恍然大悟」，故(C)正確。(A)「驚為仙筆」只是初見未明時的反應，尚未到「巧奪天工」的讚嘆。(B)未點出「虛實相映、識破裝置」這一關鍵轉折。(D)重點是「畫鳥竟似真活、虛實難辨之巧」，而非「操控鳥隻、深知鳥性」。故選(C)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">22–24 為題組</div>
+    <div class="passage">
+      <p>〔甲〕《小兒藥證直訣》匯集北宋兒科大家錢乙的醫療觀點與方法，是世界現存最早的兒科專著。錢乙注重五臟、五行間的生剋關係，並提出相應的治法和方劑，而小兒臟腑柔弱，故主張用藥應避免強攻。</p>
+      <p>書中保存了二十多個醫療案例與一百多種方劑。這些方劑或以五臟與五色的對應關係命名，如導赤散、益黃散、瀉白散、瀉青丸；或以方中主要藥材阿膠命名，如阿膠散。</p>
+      <div class="figure">〔圖〕五行（五臟）相生圖，依「生」的箭頭循環相連：肝（木、青）→ 心（火、赤）→ 脾（土、黃）→ 肺（金、白）→ 腎（水、黑）→（生回）肝。</div>
+      <p>阿膠散是錢乙研創新方的代表，注重補肺止咳的主要療效，又用甘草、糯米護脾胃以培土生金。至於化裁古方，如香連丸，主治熱痢。古制用黃連苦降以清熱，木香芳烈以行滯。錢乙則加入豆蔻溫澀止瀉，命名豆蔻香連丸。雖同樣治療腹痛腹瀉，但寒熱通澀之性有別。</p>
+      <p>〔乙〕東都張氏孫，九歲，病肺熱。……其證：嗽喘，悶亂，飲水不止，全不能食。錢氏用使君子丸、　　　。張曰：「本有熱，何以又行溫藥？他醫用涼藥攻之，一月尚無效。」錢曰：「涼藥久則寒不能食。小兒虛不能食，當補脾，候飲食如故，即瀉肺經，病必愈矣。」服補脾藥二日，其子欲飲食。錢以　　　瀉其肺，遂愈。張曰：「何以不虛？」錢曰：「先實其脾，然後瀉其肺，故不虛也。」</p>
+      <div class="src">（《小兒藥證直訣》）</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">22.</span>甲文敘及「豆蔻香連丸」，主要是為了強調錢乙：</div>
+      <div class="opts">
+        <div class="opt">(A)不拘限於傳統，合宜調整用藥</div>
+        <div class="opt">(B)善於改變藥性，易溫澀為寒涼</div>
+        <div class="opt">(C)致力考察古今方劑藥材的差異</div>
+        <div class="opt">(D)積極保存古代醫典所載的名藥</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：甲文以「香連丸」為例說明錢乙「化裁古方」──在古制黃連、木香之外加入豆蔻溫澀止瀉，另命名「豆蔻香連丸」，使藥性由原本寒涼通利轉為兼具溫澀，正展現他「不拘限於傳統、依病情合宜調整用藥」，故(A)正確。(B)是「加溫澀」而成，並非「易溫澀為寒涼」，方向相反。(C)文中重在「化裁創新」而非「考察古今藥材差異」。(D)豆蔻香連丸是錢乙化裁新創之方，非「保存古代名藥」。故選(A)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">23.</span>依據甲文附圖，乙文　　　內應填入的藥名，依序應是：</div>
+      <div class="opts">
+        <div class="opt">(A)導赤散／瀉白散</div>
+        <div class="opt">(B)導赤散／瀉青丸</div>
+        <div class="opt">(C)益黃散／瀉白散</div>
+        <div class="opt">(D)益黃散／瀉青丸</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：方劑「以五臟與五色對應關係命名」，依附圖五色對應：脾屬土、色黃；肺屬金、色白。乙文第一空：錢乙先「補脾」（先實其脾），脾色黃，故用「益黃散」（補脾之方）。第二空：脾實之後再「瀉其肺」，肺色白，故用「瀉白散」（瀉肺之方）。依序為「益黃散／瀉白散」，故選(C)。「導赤散」對應心（赤）、「瀉青丸」對應肝（青），皆與此處補脾、瀉肺不合。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">24.</span>綜合甲乙二文，下列①、②是否符合錢乙醫療觀點，最適當的研判是：</div>
+      <div class="subq">①五臟母子相生，治療時宜先補母，母實之後再瀉子。</div>
+      <div class="subq">②不強攻病證，待小兒飲食恢復正常後，方對症用藥。</div>
+      <div class="opts">
+        <div class="opt">(A)①、②皆符合</div>
+        <div class="opt">(B)①、②皆不符合</div>
+        <div class="opt">(C)①符合，②不符合</div>
+        <div class="opt">(D)①不符合，②符合</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：①依五行相生「土生金」（脾為母、肺為子），錢乙「先實其脾（補母），然後瀉其肺（瀉子），故不虛也」，正是「先補母、母實再瀉子」，符合。②甲文言錢乙因「小兒臟腑柔弱，主張用藥應避免強攻」；乙文中他不用涼藥猛攻，而先補脾，「候飲食如故，即瀉肺經」，即待小兒飲食恢復正常後才對症瀉肺，符合「不強攻、待飲食復常方對症用藥」。①②皆符合，故選(A)。</div>
+    </div>
+  </div>
+
+  <h3 class="sub">二、多選題</h3>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">25.</span><span class="multi">（多選）</span>下列各組「」內的詞，意義前後相同的是：</div>
+    <div class="opts">
+      <div class="opt">(A)刑仁講讓，示民有「常」／自後余多在外，不「常」居</div>
+      <div class="opt">(B)人煙「猶」是，而蕭條矣／同居一府，「猶」同室之兄弟至親也</div>
+      <div class="opt">(C)由此觀之，客何「負」於秦哉／師略授小技，此來為不「負」也</div>
+      <div class="opt">(D)當獎「率」三軍，北定中原／竟「率」意而鴉塗，莫自知其鳩拙云爾</div>
+      <div class="opt">(E)新沐者必彈「冠」，新浴者必振衣／巾箱妝奩「冠」鏡首飾之盛，非人間之物</div>
+    </div>
+    <div class="ans">答案：C、E</div>
+    <div class="exp">詳解：(C)兩「負」皆作「辜負、對不起」解（客何負於秦＝有何辜負於秦／此來為不負＝此行不辜負所學），意義相同。(E)兩「冠」皆指「帽子」之屬（彈冠＝彈去帽上塵；冠鏡＝冠帽與鏡奩等首飾），意義相同。(A)前「常」為「常法、常道」（名詞）／後「常」為「經常」（副詞），不同。(B)前「猶」為「仍舊、依舊」／後「猶」為「如同、好像」，不同。(D)前「率」為「率領、統率」（獎率三軍）／後「率」為「率意＝隨意、任意」，不同。故選(C)(E)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">26.</span><span class="multi">（多選）</span>下列文句畫底線的詞語，運用適當的是：</div>
+    <div class="opts">
+      <div class="opt">(A)邱老師腹笥甚廣，上課引經據典，學生感佩不已</div>
+      <div class="opt">(B)在民眾熱情擁戴下，他滿懷箕山之志，決定參選市長</div>
+      <div class="opt">(C)臺北的冬天又濕又冷，如果沒有電暖器，肯定席不暇暖</div>
+      <div class="opt">(D)連假時車潮湧入熱門觀光景點，遊客摩頂放踵，寸步難行</div>
+      <div class="opt">(E)企業主管應拿出吐哺握髮的態度，積極攬才，打造國際競爭力</div>
+    </div>
+    <div class="ans">答案：A、E</div>
+    <div class="exp">詳解：(A)「腹笥甚廣」喻學識淵博（笥：藏書之箱），形容老師博學引經據典，運用恰當。(E)「吐哺握髮」典出周公一飯三吐哺、一沐三握髮以待賢士，喻禮賢下士、求才若渴，用以說明主管積極攬才，恰當。(B)「箕山之志」指隱居不仕的志節（許由隱於箕山），與「決定參選市長」（出仕）正相矛盾，誤。(C)「席不暇暖」喻奔走忙碌、坐席未及坐暖即起，與「天冷無暖器」的語境無關，誤。(D)「摩頂放踵」典出墨子摩禿頭頂、走破腳跟，喻不辭勞苦、捨己為人，並非形容「人多擁擠」，誤。故選(A)(E)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">27.</span><span class="multi">（多選）</span>關於博物館的場所特性，符合下文敘述的是：</div>
+    <div class="passage">
+      <p>博物館雖然是向大眾開放的空間，但多數人去參觀時，會認為不能穿著太沒「文化」的服裝，以符合場所的調性。博物館也會制定一套規則來約制參觀者的行動，如入館前須經歷像宗教淨化的程序─特定物品或過大的背包不能攜入、隨身背包通過安檢、驗票；入館後更須遵守與文物間的安全距離，不能跨越禁止區域，不能拍照。而展場的布置與建議參觀路線，也提供了一個有秩序的、不會引起騷亂的世界。</p>
+      <p>博物館的展示讓參觀者以為身在「現場」，卻也決定了參觀者可以看什麼、看不到什麼。博物館做為知識集合場，自然成為特定領域的權威，它一方面闡釋作品，對參觀者進行教育，一方面也讓觀眾意識到自己是知識的主體。</p>
+      <div class="src">（改寫自廖世璋〈博物館的社會不平等〉、徐夢可〈博物館觀眾身分的雙重屬性〉）</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)各博物館所呈現的場所調性，往往受參觀者身分與觀展規則影響而有別</div>
+      <div class="opt">(B)入館前的多道程序，主要是為了減少觀展干擾，營造歷史的「現場」感</div>
+      <div class="opt">(C)博物館的文物分類與展廳安排，已預設某種引導參觀者理解世界的途徑</div>
+      <div class="opt">(D)過度講求秩序，拉遠了參觀者與文物的距離，也減低博物館的教育成效</div>
+      <div class="opt">(E)博物館參觀者的視野雖受到知識權威的限制，卻獲得掌握知識的滿足感</div>
+    </div>
+    <div class="ans">答案：C、E</div>
+    <div class="exp">詳解：(C)文末「展示……決定了參觀者可以看什麼、看不到什麼」，正表示展場布置（文物分類與展廳安排）已預設了引導觀者理解世界的途徑，符合。(E)末段「成為特定領域的權威……一方面也讓觀眾意識到自己是知識的主體」，即視野雖受權威限制，卻仍獲得掌握知識的滿足，符合。(A)文中各種調性與規則是「博物館」對參觀者的約制，並非「各館因參觀者身分不同而調性有別」，過度延伸。(B)入館前程序的功能是「約制行動、維持秩序」（像淨化程序），文中並未說目的是「營造歷史現場感」，現場感另由「展示」造成。(D)文中肯定博物館的教育功能，並未論及「過度講求秩序而減低教育成效」，屬無中生有。故選(C)(E)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">28.</span><span class="multi">（多選）</span>依據下文，關於桃花源的文字或圖繪，敘述適當的是：</div>
+    <div class="passage">
+      <p>類似「桃花源」的故事在各地區頗為常見，情節或許各不相同，但大致環繞著一個不變的主題，即仙境與人間的互通偶然出現。凡人在無意間穿過仙境的「入口」，體驗到各種人間所無法想像的美好，但這只能是短暫而無可回復的。源起於中國的「桃花源」則有其特別之處，即具有鮮明的自然山水美景形象，而不僅以美食、遊樂等享受界定其基本內容。</p>
+      <p>以陶潛〈桃花源記〉為例，「仙境」始自武陵漁人所「忽逢」之「夾岸數百步」的「桃花林」，旋即為「中無雜樹，芳草鮮美，落英繽紛」的絕美景致所吸引，從而步入「彷彿若有光」的山洞，這些元素可以說是人間與仙境短暫遇合的引子。「桃花源」傳說實是以某種「理想化」的山水形象做為其開展的基礎。這點對其傳布過程中之所以與山水繪畫產生密切的關聯，提供了思考的角度。</p>
+      <p>自古以來，對於實地景觀的圖繪並非山水畫的主流，絕大多數是以經過「理想化」的完美山水形象呈現。桃花源的傳說既植基於此，正與山水畫之旨趣相符合，極便於取為主題，遂使其在文字之外，再得視覺圖像傳播之利。約唐代之後，桃花源傳說便與「桃源圖」出現了緊密的共出關係。整個「桃花源」意象之形塑，如果說很早便以文字與圖繪兩種不同形式所共同完成，並持續發展，實在一點也不為過。</p>
+      <div class="src">（改寫自石守謙〈移動的桃花源─桃花源意象的形塑與在東亞的傳布〉）</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)桃花源故事啟發了中國山水圖畫，重寫意而不重寫實</div>
+      <div class="opt">(B)二者皆描繪完美的山水形象，且圖繪有助文字具象化</div>
+      <div class="opt">(C)以圖繪與文字來形塑，但分別開展出同中有異的桃源意象</div>
+      <div class="opt">(D)〈桃花源記〉開頭的山水意象具理想性，引發仙境的聯想</div>
+      <div class="opt">(E)〈桃花源記〉特殊在於以偶遇為主題，但不含享樂的元素</div>
+    </div>
+    <div class="ans">答案：B、D</div>
+    <div class="exp">詳解：(B)文中桃花源傳說與山水畫皆以「理想化的完美山水形象」呈現，圖繪使其「再得視覺圖像傳播之利」，有助文字意象具象化，符合。(D)〈桃花源記〉開頭「桃花林、芳草鮮美、落英繽紛、彷彿若有光」等理想化山水，正是「人間與仙境短暫遇合的引子」，引發仙境聯想，符合。(A)文中說的是「實地景觀圖繪非山水畫主流，多以理想化形象呈現」，並非「桃花源故事啟發了山水畫」（因果倒置），且「重寫意不重寫實」非本文用以描述桃花源故事的論點。(C)文中強調文字與圖繪「共同完成」同一意象的形塑，並未說「分別開展出同中有異」的意象。(E)「偶遇（仙境與人間互通偶然出現）」是各地同類故事「共有」的主題，非〈桃花源記〉特殊之處；其特殊在「具鮮明山水美景形象，而不僅以享樂界定」，並非「不含享樂元素」。故選(B)(D)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">29.</span><span class="multi">（多選）</span>「願陛下託臣以討賊興復之效；不效，則治臣之罪」，「則」之前提出一種假設情況（不效），「則」之後敘述結果。下列文句，屬於相同表意方式的是：</div>
+    <div class="opts">
+      <div class="opt">(A)舉一隅，不以三隅反，則不復也</div>
+      <div class="opt">(B)吾家讀書久不效，兒之成，則可待乎</div>
+      <div class="opt">(C)門人然燭來，則道士獨坐，而客杳矣</div>
+      <div class="opt">(D)然同自內府播遷而來，則同為臺人而已</div>
+      <div class="opt">(E)必秦國之所生然後可，則是夜光之璧，不飾朝廷</div>
+    </div>
+    <div class="ans">答案：A、E</div>
+    <div class="exp">詳解：題幹「則」字屬「假設─結果」關係：前設一假設情況，後敘其結果。(A)「（若）舉一隅不以三隅反，則不復（教）也」──假設不能舉一反三，結果便不再教，符合。(E)「（若）必秦國之所生然後可，則是夜光之璧不飾朝廷……」──假設一定要秦國所產才可用，結果連夜光之璧也不能用，符合假設關係。(B)「兒之成，則可待乎」是「承接／推論」（兒能成材，便可期待），非「假設不成立則生某結果」的條件句。(C)「門人然燭來，則道士獨坐」之「則」表「就（發現）」，是承接、發現的語氣，非假設。(D)「同自內府播遷而來，則同為臺人而已」之「則」表「就是、便是」的判斷承接，非假設。故選(A)(E)。</div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">30–31 為題組</div>
+    <div class="passage">
+      <p>〔甲〕晚明文人嗜遊山水，旅遊對他們而言，是一項綜合性的審美活動，標誌著生活的雅化。文人遊賞之後，會將所見所聞、所思所感以詩文記錄下來。由於當時刻書作坊眾多，文人雅士書寫的遊記，可整理出版，向公眾發行。撰寫遊記，便成為士人重要的文化資本，用以塑造品味，並以此區別普通遊客。</p>
+      <p>從晚明文人的論述與當時出現的大量西湖旅遊書籍可知，西湖已成為文人旅遊的重要目的地。文人在記遊詩文中，以自身的審美情趣，對西湖風景資源進行梳理、總結，發展了與大眾不同的遊觀。作品發行後，對閱讀者多會產生行為與審美的指引，從而不斷塑造並加強西湖景物的內涵。</p>
+      <p>〔乙〕西湖最盛，為春為月。一日之盛，為朝煙，為夕嵐。……然杭人遊湖，止午、未、申三時。其實湖光染翠之工，山嵐設色之妙，皆在朝日始出，夕舂未下，始極其濃媚。月景尤不可言，花態柳情，山容水意，別是一種趣味。此樂留與山僧遊客受用，安可為俗士道哉！（袁宏道〈晚遊六橋待月記〉）</p>
+      <p>〔丙〕西湖之妙，山光水影，明媚相涵。圖畫天開，鏡花自照，四時皆宜也。然湧金門苦於官皂，錢塘門苦僧、苦客，清波門苦鬼。勝在岳墳，最勝在孤山與斷橋。吾極不樂豪家徽賈，重樓架舫，優喧粉笑，勢利傳杯，留門趨入。所喜者野航兩棹，坐恰兩三，隨處夷猶，侶同鷗鷺。或柳堤魚酒，或僧屋飯蔬，可信可宿。不過一二金而輕移曲探，可盡兩湖之致。（王思任〈遊杭州諸勝記〉。官皂：州縣衙役。岳墳：岳飛墓。夷猶：從容自在。）</p>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">30.</span><span class="multi">（多選）</span>綜合上述三文，關於晚明文人的記遊，說明適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)偏重經驗的總結，而不著力於食宿行程的翔實記錄</div>
+        <div class="opt">(B)既用以記錄遊蹤，亦塑造了旅遊目的地的景物內涵</div>
+        <div class="opt">(C)遊記刊刻發行後，往往引發閱讀者跟風模仿其書寫風格</div>
+        <div class="opt">(D)個人的審美情趣、生活的雅化，在乙、丙二文中分別以待月、野航展現</div>
+        <div class="opt">(E)文人與大眾遊觀方式的不同，在乙、丙二文中都以空間選擇的差異呈現</div>
+      </div>
+      <div class="ans">答案：A、B、D</div>
+      <div class="exp">詳解：(A)甲文言文人記遊在「總結審美情趣、塑造品味」，乙、丙重於審美經驗的提煉，不在翔實記錄食宿行程，符合。(B)甲文明言記遊「不斷塑造並加強西湖景物的內涵」，既記遊蹤亦塑造目的地內涵，符合。(D)乙文以「待月」（月景尤不可言）、丙文以「野航兩棹、隨處夷猶」展現個人審美與生活雅化，符合。(C)甲文說作品對讀者產生「行為與審美的指引」，而非「跟風模仿其書寫風格」，誤。(E)乙文以「遊湖時辰」（朝、夕、月，異於杭人午未申）區別雅俗，是「時間選擇」差異；丙文才以「地點門戶」（避湧金、錢塘、清波，取岳墳、孤山、斷橋）呈現空間差異，故「二文都以空間選擇差異呈現」不準確。故選(A)(B)(D)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">31.</span><span class="multi">（多選）</span>乙、丙文發行後，杭州旅店若提供「跟著袁進士、王進士遊西湖」自助行程建議，符合乙、丙文的介紹文字是：</div>
+      <div class="opts">
+        <div class="opt">(A)首選賞遊方案：畫舫周遊，盡覽湖光山色</div>
+        <div class="opt">(B)彈性食宿規劃：依航線或個人喜好，安排餐飲住宿</div>
+        <div class="opt">(C)專屬加碼行程：山僧相伴同遊，觀鷗鷺高飛，陶然忘機</div>
+        <div class="opt">(D)誠心推薦：六橋待月、岳墳尋幽訪古</div>
+        <div class="opt">(E)貼心提醒：喜好清靜者，切忌午後遊錢塘門</div>
+      </div>
+      <div class="ans">答案：B、D、E</div>
+      <div class="exp">詳解：(B)丙文「或柳堤魚酒，或僧屋飯蔬，可信可宿……輕移曲探」，正是依航線、喜好彈性安排餐飲住宿，符合。(D)「六橋待月」合乙文（袁宏道〈晚遊六橋待月記〉、月景尤不可言）；「岳墳尋幽」合丙文（勝在岳墳），符合。(E)丙文言「錢塘門苦僧、苦客」，喜清靜者自應避開，且乙文言杭俗午未申遊湖喧雜，故「喜清靜者切忌午後遊錢塘門」符合二文之旨。(A)丙文作者「極不樂豪家……重樓架舫」，反對畫舫周遊，與文意相反。(C)丙文喜「侶同鷗鷺」是與鷗鷺相親、忘機自在，並非「山僧相伴同遊、觀鷗鷺高飛」；乙文「此樂留與山僧遊客受用」也非邀山僧伴遊，誤。故選(B)(D)(E)。</div>
+    </div>
+  </div>
+
+  <h2 class="part">第貳部分　混合題或非選擇題</h2>
+
+  <div class="group">
+    <div class="grouphead">32–36 為題組</div>
+    <div class="passage">
+      <p>張氏以髮長委地，立梳床前。靖方刷馬，忽有一人，中形，赤髯而虯，乘蹇驢而來，投革囊於爐前，取枕攲臥，看張氏梳頭。靖怒甚，未決，猶刷馬。張氏熟視其面，一手握髮，一手映身搖示靖，令勿怒。急急梳頭畢，斂衽前問其姓。臥客答曰：「姓張。」對曰：「妾亦姓張，合是妹。」遽拜之。……張氏遙呼曰：「李郎且來拜三兄！」靖驟拜之，遂環坐。曰：「煮者何肉？」曰：「羊肉，計已熟矣。」客曰：「飢甚！」靖出市胡餅。客抽腰間匕首，切肉共食。……客曰：「觀李郎之行，貧士也，何以致斯異人？」曰：「靖雖貧，亦有心者焉。他人見問，固不言，兄之問，則無隱耳。」具言其由。曰：「然則將何之？」曰：「將避地太原。」客曰：「然，吾故謂非君所能致也。」曰：「有酒乎？」靖曰：「主人西則酒肆也。」靖取酒一斗，酒既巡，客曰：「吾有少下酒物，李郎能同之乎？」靖曰：「不敢。」於是開革囊，取一人頭並心肝，卻頭囊中，以匕首切心肝共食之。曰：「此人天下負心者，銜之十年，今始獲，吾憾釋矣。」又曰：「觀李郎儀形器宇，真丈夫也。」</p>
+      <div class="figure">〔對話框〕兩名學生就上引〈虯髯客傳〉討論報告，逐步引出「概念框架」此一主題：</div>
+      <p>「貼這段〈虯髯客傳〉，是打算討論明天的報告？」</p>
+      <p>「有默契。我們現在完全沒主題、沒框架……」</p>
+      <p>「那就拿『概念框架』當框架吧！」</p>
+      <p>「什麼？不懂！」</p>
+      <p>「凡是理解、思考，都需要概念框架。剛才你說『有默契』，就是明白對方有相同的理解框架；又說『不懂』，則是缺乏理解對方的框架。框架不同的人，很容易雞同鴨講。若不試著接近對方的框架，就無法消除隔閡。」</p>
+      <p>「這麼說，《西遊記》的唐僧剛收孫悟空為徒時，曾因為孫悟空打死強盜大吵一架，就是沒有相同理解框架。孫悟空強調那是正當防衛，唐僧則認為打劫罪不致死，不該傷人性命。」</p>
+      <p>「唐僧斥責孫悟空沒有慈悲好善之心，『去不得西天，做不得和尚』，也出自特定的身分框架。」</p>
+      <p>「哈！你們不打遊戲去看《西遊記》？不過，身分確實是人際關係的常見框架。『你是哥哥，怎不讓弟弟？』就是在設定兄長本分框架。紅拂去找李靖並說『願託喬木』，則是引導對方走進終身伴侶的框架。」</p>
+      <p>「孫悟空氣得丟下師父，本想回花果山，但東海龍王提醒他：若不保護唐僧，『到底是個妖仙，休想得成正果』。孫悟空想了想，選擇回唐僧身邊。」</p>
+      <p>「當初他大鬧天宮，得到『弼馬溫』一職，又棄官自封『齊天大聖』，應該也是在找合適的身分框架。」</p>
+      <p>「人們常說要跳脫框架，活出自我。但孫悟空若不走進『西天取經』的框架，就成不了『鬥戰聖佛』。人們即使能擺脫一個框架，也無法擺脫所有框架。甚至可以說，若沒活在某個框架裡，可能也不知道什麼是自我肯定的方式。」</p>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">32.</span>下列①、②「→」後，是就前人名言所提出的看法。關於這兩項看法是否符合上文觀點，最適當的研判是：（占2分，單選題）</div>
+      <div class="subq">①「你可以從外表的美評論一朵花或一隻蝴蝶，但不能以此評論一個人。」→人其實不適合以任何框架「評論」，有框架反而會壓抑才能的發揮。</div>
+      <div class="subq">②「這世界不是缺少美，而是缺少發現美的眼睛。」→發現與否，其實無關眼睛構造，而是得先具備「看見」某個事物的概念框架，才能發現它的美。</div>
+      <div class="opts">
+        <div class="opt">(A)①、②皆符合</div>
+        <div class="opt">(B)①、②皆不符合</div>
+        <div class="opt">(C)①符合，②不符合</div>
+        <div class="opt">(D)①不符合，②符合</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：上文主張「凡是理解、思考都需要概念框架」「人即使能擺脫一個框架，也無法擺脫所有框架」，框架是理解與自我肯定的必要條件，並非壓抑才能。①說「人不適合以任何框架評論，有框架反而壓抑才能」，與上文「框架不可或缺、不可能全無框架」相反，不符合。②說「發現美須先具備『看見』該事物的概念框架」，正合上文「先有理解框架才能理解、發現」之旨，符合。故①不符合、②符合，選(D)。</div>
+    </div>
+    <div class="q">
+      <div class="qstem"><span class="qno">33.</span>下列文句，意在表達「有其他概念框架可以選擇」的是：（占2分，單選題）</div>
+      <div class="opts">
+        <div class="opt">(A)河內凶，則移其民於河東，移其粟於河內。河東凶，亦然</div>
+        <div class="opt">(B)竊慕管夫人之墨竹，紙上生風；敢藉陶彭澤之黃花，圖中寫影</div>
+        <div class="opt">(C)彼節者有間，而刀刃者無厚，以無厚入有間，恢恢乎其於遊刃必有餘地矣</div>
+        <div class="opt">(D)若亡鄭而有益於君，敢以煩執事。越國以鄙遠，君知其難也，焉用亡鄭以陪鄰</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：「有其他概念框架可以選擇」意指：跳出原有思路，提出另一種衡量、理解事情的角度。(D)燭之武說秦伯：與其「亡鄭」（原本的框架），不如改從「亡鄭只是陪鄰、越國鄙遠難守」的另一角度（另一框架）來衡量利害，正是「換用另一個概念框架重新評估」，符合。(A)是依災情調度民、粟的應變措施，屬同一套救荒思路，非另立框架。(B)是仰慕並仿效管夫人墨竹、陶潛黃花的畫境，是承襲而非另擇框架。(C)庖丁解牛「以無厚入有間」說的是順應結構、遊刃有餘的方法，非「另有可選的概念框架」。故選(D)。</div>
+    </div>
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">34.</span>上文中，虯髯客、孫悟空的某些行為，曾讓李靖、唐僧動怒，請回答下列問題：</div>
+      <div class="subq">（1）李靖基於什麼身分框架，對虯髯客「取枕攲臥，看張氏梳頭」動怒？虯髯客這項舉動為何讓李靖如此介意？（占4分，作答字數：30字以內。）</div>
+      <div class="subq">（2）唐僧對孫悟空打死強盜如此介意，是因為此舉損害了他所認定的什麼身分框架與特質？（占2分，作答字數：15字以內。）</div>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）他是紅拂的伴侶，不容許虯髯客有非分之想。<br>（2）出家人的框架，慈悲為懷。</div>
+      <div class="exp">詳解：（1）李靖站在「紅拂（張氏）伴侶／護衛者」的身分框架──他是紅拂的男伴，自應維護她、不容他人覬覦。虯髯客攲臥盯看正在梳頭的紅拂，形同對其伴侶的輕慢與非分之想，故李靖「怒甚」。作答須點出兩層：身分＝紅拂的伴侶；介意原因＝不容虯髯客對紅拂有非分（不軌）之想。（2）唐僧自我認定的是「出家人（和尚）」的身分框架，其核心特質為「慈悲為懷、不可殺生傷命」；孫悟空打死強盜，正違背了出家人慈悲好善之心，故唐僧斥其「做不得和尚」。作答扣緊「出家人身分＋慈悲（好善）特質」即可。</div>
+    </div>
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">35.</span>上文中，紅拂、東海龍王均曾以身分框架來引導虯髯客、孫悟空，請回答下列問題：</div>
+      <div class="subq">（1）紅拂對於虯髯客攲臥相視，採取什麼身分框架來界定彼此？她「遽拜之」的舉動，是什麼用意？（占4分，作答字數：30字以內。）</div>
+      <div class="subq">（2）東海龍王的提醒，讓孫悟空在「仙」的身分框架下，有何取與捨的領悟？（占4分，作答字數：30字以內。）</div>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）以兄妹界定她與虯髯客的關係，並立刻下拜，不容虯髯客拒絕。<br>（2）捨去做妖仙，要修成正果。</div>
+      <div class="exp">詳解：（1）紅拂見虯髯客攲臥相視，主動問姓，得知同姓張後即說「妾亦姓張，合是妹」，以「兄妹」的身分框架界定二人關係，化解曖昧、止息李靖之怒；「遽拜之」（急忙下拜行妹拜兄之禮）則是以行動把對方固定在「兄長」框架，使虯髯客難以拒絕、不容其有非分之想。作答須含「以兄妹界定關係」＋「遽拜＝逕自確立、不容拒絕」兩點。（2）東海龍王點明：若不護唐僧，「到底是個妖仙，休想得成正果」。孫悟空在「仙」的框架下領悟到取捨──捨去淪為「妖仙」的選項，取「保護唐僧、修成正果（正神／聖佛）」之路。作答扣「捨妖仙、取正果」即可。</div>
+    </div>
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">36.</span>上文中，虯髯客一度看不起李靖，後來才改變看法，請回答下列問題：</div>
+      <div class="subq">（1）虯髯客問李靖「何以致斯異人」，透露了他推測李靖也許不是等閒之輩，他如此推測的前提是什麼？（占2分，作答字數：15字以內。）</div>
+      <div class="subq">（2）虯髯客進一步觀察李靖的「儀形器宇」，認為他的哪些表現符合「真丈夫」框架？請舉出一項，參考下表中示例，填寫①、②。（占4分，作答字數：①10字以內；②20字以內。）</div>
+      <table>
+        <tr><th>李靖的表現</th><th>這項表現，符合「真丈夫」的什麼特質</th></tr>
+        <tr><td>示例</td><td colspan="1"></td></tr>
+        <tr><td>自言貧而有心</td><td>雖然尚未顯達，卻胸懷大志。</td></tr>
+        <tr><td>作答 ①</td><td>②</td></tr>
+      </table>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）紅拂聰慧，故李靖應非等閒之輩。<br>（2）①避地太原；②能投明主。（或：①吃負心人的心肝；②有膽識。）</div>
+      <div class="exp">詳解：（1）虯髯客之所以推測貧士李靖「也許不是等閒之輩」，前提在於：紅拂這般聰慧（識人）的奇女子既肯託身於他，李靖必有過人之處，故能引致紅拂這樣的「異人」。作答須點出「紅拂聰慧（慧眼識人）」＋「故李靖非等閒之輩」的推理前提。（2）須仿示例填「李靖某一具體表現①」對應「符合真丈夫的何種特質②」。可舉：①「避地太原」→②「能看準時局、投奔明主」（眼光遠識時務）；或①「與虯髯客共食負心人之心肝（從容不懼）」→②「臨此駭人之事仍鎮定，有膽識」。作答只須舉一項，表現與所對應特質須切合「真丈夫」之框架（有志、有識、有膽）即可。</div>
+    </div>
+  </div>
+</section>
+<section class="year" id="y113">
+  <h1 class="year-title">113 學年度學科能力測驗　國語文綜合能力測驗</h1>
+
+  <h2 class="part">第壹部分　選擇題</h2>
+  <h3 class="sub">一、單選題</h3>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">1.</span>下列「」內的字，讀音前後相同的是：</div>
+    <div class="opts">
+      <div class="opt">(A)排「闥」而去／同聲「撻」伐</div>
+      <div class="opt">(B)「篙」工撐棹／「蒿」目時艱</div>
+      <div class="opt">(C)桂「棹」蘭槳／「踔」厲奮發</div>
+      <div class="opt">(D)切勿「逡」巡／為惡不「悛」</div>
+    </div>
+    <div class="ans">答案：A</div>
+    <div class="exp">詳解：(A)「闥」、「撻」皆讀ㄊㄚˋ，前後相同。(B)「篙」ㄍㄠ／「蒿」ㄏㄠ，不同。(C)「棹」ㄓㄠˋ（船槳）／「踔」ㄔㄨㄛ（踔厲：振奮貌），不同。(D)「逡」ㄑㄩㄣ（逡巡：徘徊不前）／「悛」ㄑㄩㄢ（悔改），不同。故選(A)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">2.</span>下列文句，完全沒有錯別字的是：</div>
+    <div class="opts">
+      <div class="opt">(A)德國隊蟬聯冠軍，呼聲最高，卻止步四強</div>
+      <div class="opt">(B)昨夜賓客蒞臨，主人倒屜相迎，賓主盡歡</div>
+      <div class="opt">(C)這棟大樓落實綠建築理念，設計不落巢臼</div>
+      <div class="opt">(D)離鄉背井的學子負趿北上，在外租屋不易</div>
+    </div>
+    <div class="ans">答案：A</div>
+    <div class="exp">詳解：(A)「蟬聯」「止步四強」用字皆正確。(B)「倒屜」應作「倒屣」（屣，鞋；急於迎客而把鞋穿反，形容熱情迎賓）。(C)「巢臼」應作「窠臼」（窠臼：老套、固有格式）。(D)「負趿」應作「負笈」（笈，書箱；負笈指背書箱外出求學）。故選(A)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">3.</span>依據下文，對孔子來說，困難的是：</div>
+    <div class="passage">
+      <p>孔子為這個弟子與眾不同的難馴感到驚訝。單是好勇厭柔，不少人也是如此，但像子路一樣輕蔑事物形式的人卻很罕見。「禮」雖然最終歸結於精神，卻必須從形式進入。「禮云禮云，玉帛云乎哉？樂云樂云，鐘鼓云乎哉？」當孔子這麼講時，他非常樂意傾聽，但一說明禮樂細則，他立刻顯得一臉無趣。一邊要與這種逃避形式主義的本能搏鬥，一邊又要傳授他禮樂，即使對孔子來說，也是困難重重。</p>
+      <div class="src">（改寫自中島敦〈弟子〉）</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)調整傳統講授方式，引導缺乏耐性的子路接觸禮樂</div>
+      <div class="opt">(B)自己雖也不喜歡禮樂形式，卻得想辦法讓子路接受</div>
+      <div class="opt">(C)讓子路理解禮樂的精神固然重要，形式也不可或缺</div>
+      <div class="opt">(D)以禮樂形式中所隱含的精神，改變子路的浮躁好勇</div>
+    </div>
+    <div class="ans">答案：C</div>
+    <div class="exp">詳解：文中孔子認同「禮歸結於精神」，但強調「卻必須從形式進入」；困難在於子路「輕蔑事物形式」，孔子既要對抗他逃避形式的本能，又要傳授禮樂——亦即要讓子路同時理解精神「與」接受形式。(C)正合此意。(A)文中無「調整傳統講授方式」之意。(B)誤把「孔子樂於聽『禮云玉帛云乎哉』」當成孔子自己也不喜歡形式，但孔子是肯定形式必要的。(D)只談以精神改變好勇，未涉及形式的兩難，非孔子之難處。故選(C)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">4.</span>下文　　　　處應填入可總括文中所舉四項事例的文句，最適合填入的是：</div>
+    <div class="passage">
+      <p>　　　　　　。是以雞知將旦，不能究陰陽之曆數；鵲識夜半，不能極晷景之道度；山鳩知晴雨於將來，不能明天文；蛇螘知潛泉之所居，不能達地理。</p>
+      <div class="src">（《抱朴子》）</div>
+      <p class="note">螘：小蟲。　短疢：缺點。</p>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)英逸之才，非淺短所識</div>
+      <div class="opt">(B)官達者，才未必當其位</div>
+      <div class="opt">(C)小疵不足以損大器，短疢不足以累長才</div>
+      <div class="opt">(D)偏才不足以經周用，隻長不足以濟眾短</div>
+    </div>
+    <div class="ans">答案：D</div>
+    <div class="exp">詳解：文中四例（雞、鵲、山鳩、蛇螘）各有「一長」（知將旦、識夜半、知晴雨、知潛泉），卻皆「不能」通達其餘（不能究曆數、極道度、明天文、達地理）——說明各有所長，亦各有所不能，單一專長無法周遍應用、亦無法補濟眾多短處。(D)「偏才不足以經周用，隻長不足以濟眾短」正切此意。(A)講英才非淺見所能識，(B)講官位與才能不相當，(C)講小缺點不損大才，皆與「一長不能兼周」的主旨不合。故選(D)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">5.</span>下列是一段古文，依據文意，甲、乙、丙、丁排列順序最適當的是：</div>
+    <div class="passage">
+      <p>昔周公之相也，</p>
+      <p>甲、皆諸侯卿相之人也</p>
+      <p>乙、是以俊乂滿朝，賢智充門</p>
+      <p>丙、謙卑而不鄰，以勞天下之士</p>
+      <p>丁、孔子無爵位，以布衣從才士七十有餘人</p>
+      <p>況處三公之尊以養天下之士哉？</p>
+      <div class="src">（《鹽鐵論》）</div>
+      <p class="note">鄰：通「吝」，吝惜。</p>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)甲乙丁丙</div>
+      <div class="opt">(B)甲丙乙丁</div>
+      <div class="opt">(C)丙甲丁乙</div>
+      <div class="opt">(D)丙乙丁甲</div>
+    </div>
+    <div class="ans">答案：D</div>
+    <div class="exp">詳解：首句「昔周公之相也」承接「丙、謙卑而不鄰，以勞天下之士」（周公身為宰相卻謙卑不吝、勞於禮賢），故首接丙。次「乙、是以俊乂滿朝，賢智充門」承上之果（因禮賢，故賢才滿朝）。再以「丁、孔子無爵位，以布衣從才士七十有餘人」與「甲、皆諸侯卿相之人也」搭配——孔子雖無爵位尚能聚才士，而這些才士「皆諸侯卿相之人也」（甲補述丁中才士身分）。末以「況處三公之尊以養天下之士哉？」反詰收束：連無爵位的孔子尚且如此，何況身居三公高位者？故序為丙乙丁甲，選(D)。</div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">6–8 為題組</div>
+    <div class="passage">
+      <p>中國湖南省江永地區，一種神祕的菱形文字—女書—悄悄流傳超過百年。它是一種使用當地方言，須以「唱誦」方式表達與理解的表音文字。女人用它來自傳訴情、互通心跡、結交姊妹、祝禱祈願、傳說紀聞……。</p>
+      <p>江永是典型的農業社會，女孩從小「不得亂步出娘房」，因此未嫁的女兒稱作「樓中女」。未嫁的女兒在娘樓做女紅時，邊唱歌、邊學認女書、寫女書、織女書字，進入正統教育體系之外的知識系統，且因熱愛女書而結為姊妹。當有姊妹出嫁，每個姑娘從婚前幾天便開始哭嫁，餽贈女書留念，感懷女性身不由己的共同命運，娘樓是她們建立封閉又親密的女性空間，但事實上又是「無常」的象徵。</p>
+      <p class="note">哭嫁：哭唱儀式，新娘出嫁時會在娘家唱哭嫁歌，訴說離愁別緒。</p>
+      <p>關於女書的起源至今仍是個謎，江永女性發明了世界上獨一無二的女書，但因以土話為音，加上地方阻隔，僅局限於江永一帶流傳。也由於女性死後女書多作為殉葬而被焚毀，以及隨著教育的普及、傳統習俗、社會情境的改變等因素，女書逐漸式微。然而，女書的研究與應用方興未艾，尤其是在消費時代裡，女書反成為一種時尚符號，常出現在文創設計中。</p>
+      <div class="src">（改寫自鄭至慧、劉斐玟等相關研究報告）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">6.</span>關於上文「娘樓」與江永女性的關係，說明最適當的是：</div>
+      <table>
+        <tr><th></th><th>婚前</th><th>婚後</th></tr>
+        <tr><td>(A)</td><td>娘樓禁錮女性青春</td><td>娘樓困鎖女性夢想</td></tr>
+        <tr><td>(B)</td><td>女性於娘樓交流心事</td><td>女性於娘樓處理夫家家務</td></tr>
+        <tr><td>(C)</td><td>女性在娘樓企盼美好姻緣</td><td>女性因哭嫁禁忌不得重返娘樓</td></tr>
+        <tr><td>(D)</td><td>娘樓是女性接受體制外知識之處</td><td>娘樓是女性情感寄託的依憑</td></tr>
+      </table>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：文中婚前女兒在娘樓做女紅、學認女書、「進入正統教育體系之外的知識系統」，故婚前娘樓＝接受體制外知識之處；婚後娘樓是女性「建立封閉又親密的女性空間」、感懷共同命運、是情感的寄託與象徵。(D)正確。(A)只強調禁錮，與「結為姊妹、情感寄託」的正向意涵不合。(B)「處理夫家家務」於文無據。(C)「企盼美好姻緣」「不得重返娘樓」皆非文意（哭嫁是出嫁不捨，非禁忌不得返）。故選(D)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">7.</span>依據上文，關於女書的說明，不適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)女書是婦女可掌握自我話語權的發聲筒，也是姊妹相濡以沫情誼的表現</div>
+        <div class="opt">(B)以女書書寫他人故事，常在他人生命中照見自己，而融入個人身世感懷</div>
+        <div class="opt">(C)女書是江永婦女的生命刻痕，而今江永女性為復甦女書多投身文創設計</div>
+        <div class="opt">(D)藉由女書音聲與表意的交織，女性藉以面對現實困境、悲訴社會的不公</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：本題選「不適當」者。(C)錯在「江永女性為復甦女書多投身文創設計」——原文僅說「在消費時代裡，女書反成為一種時尚符號，常出現在文創設計中」，是女書被文創取用的現象，並非江永女性為復甦女書而投身文創，屬過度推論。(A)女書供女性自傳訴情、結交姊妹，符合。(B)女書唱誦他人故事而寄寓己懷，符合。(D)女書兼具表音表意，是女性面對命運、訴說不公的工具，符合。故選(C)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">8.</span>下列女書作品，不是表現「女性婚後的失落」的是：</div>
+      <div class="opts">
+        <div class="opt">(A)將說嫁奩兩半分，又氣淚流難一字。吃盡千般鹽香味，做盡媳婦一字難</div>
+        <div class="opt">(B)粗字粗針到貴府，只望姑娘請諒寬。不比貴家禮義全，你在高堂好過日</div>
+        <div class="opt">(C)十八歲女三歲郎，夜間洗腳抱上床。睡到五更索奶吃，我是寒妻不是娘</div>
+        <div class="opt">(D)他娘心中用計策，暗中叫子到別州。瞞起台身不知得，不知丈夫到哪方</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：本題選「不是」表現婚後失落者。(A)寫嫁妝被分、做媳婦受氣之苦，屬婚後失落。(C)寫嫁與年幼丈夫、自己如母非妻的荒謬與委屈，屬婚後失落。(D)寫婆婆設計支開兒子、媳婦被瞞、不知丈夫去向，屬婚後失落。(B)語譯：「我以粗字粗針寫信送到貴府，只盼姑娘（對方）多諒解寬待；我不如貴家禮義周全，望你在夫家高堂安好度日。」內容是婚前贈書、祝福對方在夫家安好的客套謙辭，並非婚後失落的訴苦。故選(B)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">9–10 為題組</div>
+    <div class="passage">
+      <p>大多數機場的指標都使用黑體字，因為它給人乾淨簡潔的現代感。若使用新細明體，由於筆畫很細，一段距離外就不易閱讀，甚至連發現它都有困難。新細明體的橫筆設計得偏細，不適合使用在距離讀者較遠的指標上。而黑體橫筆夠粗，就有良好的「易視性」。</p>
+      <p>新細明體在80年代曾是新潮設計，但時過境遷，難免審美疲乏，是想改變中文字型設計現狀者要革新的對象。高解析度螢幕時代，它更難以勝任螢幕上的閱讀。但只要它是系統內建的首要字型，就會是大多數人的首選。如此一來，文字風景的基本面一時難有什麼變化。</p>
+      <p>新細明體是專門用在「紙本」上的，離讀者眼前不遠，可能是放在桌上、捧在手上讀。這種字體我們稱為「內文」。通常，內文字體會設計得讓人感覺變化不大，沒有張狂的造型，像喝水那樣素然無味。但這樣「無聊」的體驗，反而有助於專心吸收資訊。新細明體是很普遍的內文字體，因而有學院指定報告使用新細明體，以減輕教授閱讀的負擔。</p>
+      <div class="src">（改寫自柯志杰、蘇煒翔《字型散步》）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">9.</span>上文認為「文字風景的基本面一時難有什麼變化」的主要原因是：</div>
+      <div class="opts">
+        <div class="opt">(A)新細明體的識讀性高</div>
+        <div class="opt">(B)新細明體取得較方便</div>
+        <div class="opt">(C)人們習慣近距離閱讀</div>
+        <div class="opt">(D)人們不在意字型美醜</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：原文緊接的解釋是「只要它是系統內建的首要字型，就會是大多數人的首選」——即因其為系統預設、取得方便，眾人沿用，故文字風景難變。(B)正確。(A)文中正指新細明體筆畫細、易視性與螢幕閱讀皆不佳，非「識讀性高」。(C)(D)皆非文中所述「難有變化」的主因。故選(B)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">10.</span>關於中文字型，最符合上文觀點的是：</div>
+      <div class="opts">
+        <div class="opt">(A)新細明體宜運用在近距離閱讀的紙本，而不適用於指標</div>
+        <div class="opt">(B)以黑體字製作機場指標，主要因其變化不大而利於辨識</div>
+        <div class="opt">(C)用高解析度螢幕閱讀而想專心吸收資訊，宜選用新細明體</div>
+        <div class="opt">(D)撰寫學術報告為彰顯專業且予人簡淨的感受，宜選用黑體</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：(A)文中指新細明體是專用於紙本、近距離閱讀的「內文」字體，且因筆畫細不適合遠距離的指標，正確。(B)黑體利於指標辨識是因「橫筆夠粗、易視性好」，非「變化不大」（變化不大是內文字體的特性）。(C)新細明體「更難以勝任螢幕上的閱讀」，故不宜用於高解析度螢幕。(D)學術報告文中指定的是新細明體（內文字體）以減輕閱讀負擔，非黑體。故選(A)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">11–12 為題組</div>
+    <div class="passage">
+      <p>《盲目》是1998年諾貝爾文學獎得主薩拉馬戈最廣為人知的小說。在一個不知名的城市裡，莫名其妙地出現了一種「白盲症」，患者會突然失明，眼前一片渾白。只有一人奇蹟般倖免，但也為此承受更多的責任與壓力。</p>
+      <p>此書除想像奇幻，敘事也別具特色。書中人物完全無名無姓，只以特徵或職業稱呼─如第一個盲人和妻子、眼科醫生、戴墨鏡的女孩、斜眼的男孩等。全書對話不用引號，也未特別分段，迫使讀者放慢速度，乃至再三重讀，以確定說話者。如同盲人在缺乏指引下，須費力摸索，才能確認當前的位置。</p>
+      <p>白盲症為全書最重要的象徵。薩拉馬戈設計了多條線索以供解讀。如白盲症使人彼此疑懼，生活脫軌，但患者間也能相互合作，尋求一己和團體的利益。唯一未染疫者固然有諸多方便與更大能力助人，但也因「眾人皆盲我獨明」，而看清人心險惡，甚至為了護衛夥伴安全，不得不手刃施暴者。從而感慨：「如果你看得到我被迫看到的景象，你會情願失明。」白盲症突然消失後，盲而復明者的一番體悟也引人深思：「我覺得我們並沒有失明，我認為我們本來就是『盲目』的。」</p>
+      <div class="src">（改寫自單德興〈瘟疫的文學再現與生命反思〉）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">11.</span>依據上文，關於《盲目》的書寫特色，說明最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)將故事場景設定在不知名的城市，顯現疫病蔓延的嚴重</div>
+        <div class="opt">(B)用特徵或職業稱呼角色，呈現人際關係因疫情而徹底崩壞</div>
+        <div class="opt">(C)以缺乏指引方式敘寫對話，形成類近盲者摸索前行的閱讀感受</div>
+        <div class="opt">(D)藉陳述感染者與未感染者的體悟，隱含盲與不盲無須分辨的論述</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：(C)文中「對話不用引號、不特別分段，迫使讀者放慢、再三重讀以確定說話者，如同盲人缺乏指引須費力摸索」，正是以閱讀形式模擬盲者摸索之感，符合。(A)場景無名是為象徵普遍性，非「顯現疫病蔓延嚴重」。(B)無名稱呼旨在象徵、去個人化，非呈現人際「徹底崩壞」。(D)兩種體悟旨在揭示「人本是盲目」的反思，非主張「盲與不盲無須分辨」。故選(C)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">12.</span>關於①、②是否符合上文內容，最適當的研判是：</div>
+      <div class="subq">①盲者、不盲者的處境，帶出「眼不見為患」與「眼不見為淨」的辯證。</div>
+      <div class="subq">②眼盲隱喻心盲，既揭示人本身的盲目，又呈現人性的沉淪。</div>
+      <div class="opts">
+        <div class="opt">(A)①、②皆符合</div>
+        <div class="opt">(B)①符合，②不符合</div>
+        <div class="opt">(C)①不符合，②無法判斷</div>
+        <div class="opt">(D)①無法判斷，②符合</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：①盲者陷於彼此疑懼、看不見（眼不見為患），不盲者卻被迫看清人心險惡、寧願失明（眼不見為淨），兩種處境正構成辯證，符合。②文末「我們本來就是『盲目』的」揭示人本身的盲目（心盲）；文中白盲使人彼此疑懼、施暴，呈現人性沉淪，符合。①②皆符合，故選(A)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">13–15 為題組</div>
+    <div class="passage">
+      <p>周處生時或死後沒有多久，便有關於他的軼聞流傳。<strong>　甲　</strong>如孔約《志怪》云：「義興有邪足虎，溪渚長橋有蒼蛟，並大啖人，並郭西周，時謂郡中三害。周即處也。」又如祖台之《志怪》所述：「義興郡溪渚長橋下有蒼蛟吞啖人，周處執劍橋側伺。久之，遇出，於是懸自橋上投下蛟背而刺蛟，數創，流血滿溪，自郡渚至太湖句浦乃死。」<strong>　乙　</strong>兩書均成於東晉時期，時間相近。同一件事，何以在記述上各有其偏重之處？<strong>　丙　</strong>《世說新語》則結合「三害」與「斬蛟」，並增加「殺虎」情節，使傳說更為完整：</p>
+      <p>周處年少時，兇彊俠氣，為鄉里所患。又義興水中有蛟，山中有白額虎，並皆暴犯百姓。義興人謂為「三橫」，而處尤劇。或說處殺虎斬蛟，實冀三橫唯餘其一。處即刺殺虎，又入水擊蛟。蛟或浮或沒，行數十里，處與之俱。經三日三夜，鄉里皆謂已死，更相慶。竟殺蛟而出，聞里人相慶，始知為人情所患，有自改意……處遂改勵，終為忠臣孝子。</p>
+      <p><strong>　丁　</strong>固定了「義興三害→周處射虎斬蛟→周處幡然悔悟、改過自新」的情節單元，成為後世「周處除三害」傳說的「基型」。</p>
+      <div class="src">（改寫自羅景文〈周處傳說探究〉）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">13.</span>上文有甲、乙、丙、丁四處標記。依據文意，「蓋由民間口傳，各記見聞，彼此歧異，故是尋常事。」句應填在：</div>
+      <div class="opts">
+        <div class="opt">(A)甲</div>
+        <div class="opt">(B)乙</div>
+        <div class="opt">(C)丙</div>
+        <div class="opt">(D)丁</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：待填句「蓋由民間口傳，各記見聞，彼此歧異，故是尋常事」是在「回答」前文之問。乙處之後緊接「同一件事，何以在記述上各有其偏重之處？」此句提出疑問；丙處正是承接此問而作答——因民間口傳、各記見聞，故歧異乃尋常。填於丙最順，故選(C)。若填甲、乙則尚未提出疑問，填丁則已轉入《世說》定型的結論，皆不合語脈。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">14.</span>關於文中引述的三則周處傳說，說明不適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)孔約提及義興時有三害，周處為其一，而未述及周處的改過自新</div>
+        <div class="opt">(B)祖台之未提到義興三害，聚焦於周處斬蛟，敘述較孔約《志怪》生動</div>
+        <div class="opt">(C)《世說新語》渲染周處殺虎以見其兇彊，呈現與志怪相異的志人特質</div>
+        <div class="opt">(D)《世說新語》增加里人相慶、周處聞知情節，以突出周處悔悟自新的轉折</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：本題選「不適當」者。(C)錯在「渲染周處殺虎以見其兇彊」——《世說》中周處的「兇彊俠氣、為鄉里所患」是用以突顯他後來「改過自新」的轉折，殺虎斬蛟反是其除害、悔悟的契機，並非藉殺虎來表現兇彊；且《世說》屬志人小說，重在寫人物之轉變而非渲染兇暴。(A)孔約只記三害未及改過，正確。(B)祖台之專寫斬蛟、未提三害，描寫執劍伺蛟、流血滿溪較生動，正確。(D)《世說》增里人相慶、周處聞知而生自改意，以突出悔悟轉折，正確。故選(C)。</div>
+    </div>
+
+    <div class="passage">
+      <div class="src">電影《周處除三害》簡介</div>
+      <p>亡命天涯的槍擊犯陳桂林，誤信醫師的診斷，以為自己身罹絕症。在醫師勸說自首後，因為不希望自己死後被別人遺忘，決定以惡制惡，追殺排名在他之前的二大通緝要犯。最後投案自首，接受槍決伏法。陳桂林自以為是現代周處，卻沒想到困住他，讓他逃無可逃的，從來都不是外在環境，而是內心的貪、嗔、痴。</p>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">15.</span>關於電影《周處除三害》對傳說的模仿與創發，說明最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)行為動機模仿傳說，陳桂林因欲「為民除害」，而向兩大通緝要犯下手</div>
+        <div class="opt">(B)故事結局模仿傳說，陳桂林悔悟後奮發向上，改造自己，最終盡除三害</div>
+        <div class="opt">(C)人物設計模仿傳說，均安排一關鍵角色，勸說主角在離世前為人間除惡</div>
+        <div class="opt">(D)三害概念模仿傳說，將猛虎惡蛟轉為兩大通緝要犯，並創發貪嗔痴的新義</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)電影沿用「三害」框架，將傳說中的虎、蛟兩害轉化為兩大通緝要犯，並「創發」第三害為內心的貪、嗔、痴，兼具模仿與創新，最切合題旨。(A)陳桂林動機是「不希望死後被遺忘」而以惡制惡，非為民除害。(B)結局是投案受槍決伏法，並非悔悟奮發、盡除三害。(C)電影中醫師是勸其自首，並非勸主角「離世前為人間除惡」，且傳說中亦無對應的「勸說除惡」關鍵角色設計。故選(D)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">16–17 為題組</div>
+    <div class="passage">
+      <p>賈政這面鏡子，映照的性質和寶玉正相反。寶玉有來自上天的靈竅稟賦，賈政的鏡性卻來自人間現實環境。眾人都在做夢時，只有賈政是醒著的。小說家給予賈政重任，讓他興建家園、重整家園，在各種緊要關頭，起動警惕、總結、前瞻等作用。</p>
+      <p>賈政恨寶玉不務正，專在「濃詞豔賦上作工夫」。賈政打寶玉，是邊怒打邊流淚。賈政一路提醒寶玉什麼是現實生活，隨時鞭策寶玉，催促寶玉醒來，必須接受歷練而成長成熟，否則不能做好自己承繼賈府的準備。賈政是成人的標徵。作者肯定賈政，善待成年，成年在小說中不是罪過，反被認知成生命的必要階段。賈政其實是瞭解寶玉的，寶玉的詩文才情，大多要借和賈政對話的場合才更顯精神。在痛恨兒子是無用之人的同時，作父親的卻也一眼看得見他奇異天生。</p>
+      <p>我們終於明白了批評家脂硯齋所言─賈政之為人物，「有深意存焉」。是賈政，扶養寶釵母子；是賈政，攜賈母和黛玉等靈柩歸葬南鄉；是他，送別寶玉。只有賈政可以撫慰生者，安息逝者，讓離者心安地去了。如果寶玉是承盡了愛和哀，賈政則是擔盡了事和責。</p>
+      <p>即使是生命中不可能達致的，賈政依舊呵護成長尚未到來前的浪漫存在，嘗試建立人間樂園烏托之邦。寶玉是補天之石，支撐著現實人間的則是賈政。</p>
+      <div class="src">（改寫自李渝〈賈政不做夢〉）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">16.</span>依據上文，關於賈政與賈寶玉的父子關係，敘述最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)寶玉的哀在於雖發揮文學之才，而未準備好承擔賈政的責任</div>
+        <div class="opt">(B)寶玉被關愛，成長於賈政護守的人間樂園，享受青春的美好</div>
+        <div class="opt">(C)賈政擔負賈府事務，注重現實，故無法理解寶玉的浪漫性格</div>
+        <div class="opt">(D)賈政認為寶玉應該為家人興建與世無爭、遠離廟堂的烏托邦</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：(B)文末「賈政依舊呵護成長尚未到來前的浪漫存在」，寶玉「承盡了愛」，是在賈政護守下享有青春浪漫的美好，符合。(A)文中言「寶玉承盡了愛和哀」，其「哀」非「未準備好承擔賈政的責任」（承責的是賈政「擔盡了事和責」），表述錯置。(C)文中明言「賈政其實是瞭解寶玉的」「一眼看得見他奇異天生」，並非無法理解。(D)建立烏托之邦的是賈政自己「呵護浪漫存在」之舉，非要寶玉去興建，且與原文不符。故選(B)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">17.</span>依據上文，脂硯齋認為賈政此人物「有深意存焉」，此深意應是：</div>
+      <div class="opts">
+        <div class="opt">(A)對比寶玉的靈竅天賦，並諷刺禮教使讀書人思維僵固</div>
+        <div class="opt">(B)體現人在歷練後，學會承擔才是成熟面對生活的態度</div>
+        <div class="opt">(C)凸顯賈政的守舊思維，隱喻家族未來必然會走向衰敗</div>
+        <div class="opt">(D)指出在現實人生中，可以選擇浪漫地或理性地過生活</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：文中肯定賈政「善待成年」，成年是「生命的必要階段」，賈政鞭策寶玉接受歷練、成長成熟、學會承擔家責，並「擔盡了事和責」。其深意正在於：人經歷練、學會承擔，才是成熟面對生活的態度。(B)正確。(A)文中對賈政是肯定而非諷刺禮教。(C)未提家族「必然衰敗」。(D)文意不在並列「浪漫或理性」二選一，而在肯定承擔與成熟。故選(B)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">18–20 為題組</div>
+    <div class="passage">
+      <p>情緒訊號系統有個特色，就是它總是「開啟」的。情緒開始時，幾乎會立刻出現訊號。例如傷心時，眉毛內緣會向上拉，聲音會變得較輕柔低沉。最立即的情緒訊號是臉部表情。人們常把生氣、害怕、嫌惡、哀傷和輕蔑視為負面情緒，驚訝和愉快是正面情緒。這簡單的二分法有兩個問題，一是忽略所謂負面情緒並不總是令人不舒服，如許多人看了一場哀傷的電影後，喜歡大哭一場。二是被視為正向情緒的快樂，也可能很殘忍，如嘲笑別人。唯有檢視各種情緒事件的特性，才能分辨使人愉快還是不愉快。</p>
+      <p>聲音是另一種情緒訊號系統，與臉部表情有許多有趣的差別。臉部是可以觀察的，聲音則是時斷時續的，可以憑意志完全關閉。想隱藏表情，可能是人常以電話取代面對面溝通的原因。電子郵件甚至不需要說和聽，所以不會從聲音流露情緒。</p>
+      <p>身體動作也是情緒訊號：輕鬆時會出現放鬆身體的姿勢，輕蔑的動作是從上往下看對方，驚訝則是把注意力固定在產生情緒的對象。身體動作雖然像臉部和聲音的情緒訊號一樣是不由自主的，但對大多數人而言，控制身體的動作，比完全不露出臉部和聲音的情緒訊號更為容易。</p>
+      <div class="src">（改寫自保羅・艾克曼《心理學家的面相術》）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">18.</span>依據上文，關於情緒訊號的敘述，最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)正向情緒會使人露出笑容，總能帶給他人愉快</div>
+        <div class="opt">(B)臉部表情比身體動作情緒訊號，更易憑意志控制</div>
+        <div class="opt">(C)人們常以電話溝通，可能是因為聲音比表情容易隱藏情緒</div>
+        <div class="opt">(D)情緒訊號系統總是開啟的，通常從身體動作最先出現訊號</div>
+      </div>
+      <div class="ans">答案：C</div>
+      <div class="exp">詳解：(C)文中「聲音可憑意志完全關閉，想隱藏表情，可能是人常以電話取代面對面溝通的原因」——電話只聞聲不見臉，聲音較易隱藏情緒，符合。(A)文中言正向情緒（快樂）「也可能很殘忍，如嘲笑別人」，並非總帶給他人愉快。(B)文末指「控制身體動作比不露出臉部、聲音的訊號更容易」，故臉部表情並非更易控制（最易控制的是身體動作）。(D)最先出現的情緒訊號是「臉部表情」，非身體動作。故選(C)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">19.</span>依據上文，下列文句畫線處所暗示的情緒訊號，解讀最適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)其（嫦娥）聲清越，烈如簫管。歌畢，盤旋而起，躍登几上，<u>驚顧之間，已復為箸</u>─眾人臉上露出驚訝的表情而把目光集中在嫦娥身上</div>
+        <div class="opt">(B)客喜而笑，洗盞更酌。肴核既盡，杯盤狼藉。<u>相與枕藉乎舟中，不知東方之既白</u>─蘇軾與客藉著疏狂的身體姿態表達對人生苦短的感傷</div>
+        <div class="opt">(C)言訖，乘驢而去，其行若飛，回顧已失。<u>靖與張氏且驚且喜，久之，曰：「烈士不欺人，固無畏！」促鞭而行</u>─李靖二人快馬加鞭的身體動作，表現二人驚懼之下急於離開</div>
+        <div class="opt">(D)親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也。先帝在時，<u>每與臣論此事，未嘗不嘆息痛恨於桓、靈也</u>─劉備低聲嘆息，凸顯其極力壓抑面部表情與聲調</div>
+      </div>
+      <div class="ans">答案：A</div>
+      <div class="exp">詳解：依文「驚訝則是把注意力固定在產生情緒的對象」。(A)「驚顧之間，已復為箸」——眾人因驚訝而把目光（注意力）集中在嫦娥身上，正合「驚訝＝注意力固定於對象」的訊號，解讀適當。(B)「相與枕藉乎舟中，不知東方之既白」是賓主盡歡後放鬆酣睡之態，並非「對人生苦短的感傷」，解讀有誤。(C)「促鞭而行」是李靖二人聽聞「烈士不欺人，固無畏」後安心、且驚且喜地離去，非「驚懼之下急於離開」。(D)是諸葛亮自述「每與臣論此事」（嘆息者為先帝劉備在世時），並非劉備當下低聲嘆息、壓抑表情，主語與情境皆誤。故選(A)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">20.</span>某些心理學家認為：情緒調整模式可藉學習而來。下列最接近此一觀點的是：</div>
+      <div class="opts">
+        <div class="opt">(A)人稟七情，應物斯感，感物吟志，莫非自然</div>
+        <div class="opt">(B)真者，所以受於天也，自然不可易也。故聖人法天貴真，不拘於俗</div>
+        <div class="opt">(C)登山則情滿於山，觀海則意溢於海，我才之多少，將與風雲而並驅矣</div>
+        <div class="opt">(D)聖人所以治人七情，修十義，講信修睦，尚辭讓，去爭奪，舍禮何以治之</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：題旨為「情緒（七情）可藉後天學習、教化而調整」。(D)「聖人所以治人七情……舍禮何以治之」——主張以禮來治理、調節人的七情，正是「情緒可藉後天教化而調整」之意，最接近。(A)情因應物而生「莫非自然」，強調情之自然天成，非後天可調。(B)「貴真、不拘於俗」強調順任天性自然，反對人為，與「藉學習調整」相反。(C)寫情隨景生、文思與才情，與情緒調整無關。故選(D)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">21–22 為題組</div>
+    <div class="passage">
+      <p>父子，人倫之大。父老而子不能事，則其罪在子；子幼而父不能養，則其責在父。劉珵為衛州知郡孫，有男元老，自小不撫養，而賣與鄉民鄭七。棄衣冠而服田畝，情亦可憫，此猶可諉也，曰劉珵一時為貧之故。已而，元老不安於鄭七家，逃歸本父，劉珵固宜復回天理，自子其子矣，乃復以元老賣與程十乙，則其意安在哉？可謂敗人倫、滅天理之已甚者！今鄭七入詞，欲取回元老於已去三年後，此決無復合之理。……劉珵兩將元老賣弄，為父不父，本合勘杖，且與從陰，決小杖二十。元老牒押往族長劉萬二宣教宅，聽從收養。觀此子情貌奸狡，兼所習已乖，請萬二宣教嚴與鈐束，庶免墮落下流，為衣冠之玷，亦一美事。</p>
+      <div class="src">（《名公書判清明集》）</div>
+      <p class="note">入詞：具文陳述。　宣教：宣教郎，官名。</p>
+      <div class="figure">〔附右框〕當代判決書的要項：◎當事人：起訴（原告）與被訴（被告）兩造。◎事實：訴訟雙方主張的事實，非法官採認的事實。◎主文：法官對該訴訟的決定。◎理由：法官對為何這樣判決的說明。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">21.</span>若依右框當代判決書要項，觀察上列古代判決書，最符合文中所述的是：</div>
+      <div class="opts">
+        <div class="opt">(A)當事人：程十乙為原告，劉珵、鄭七為被告</div>
+        <div class="opt">(B)事實：鄭七有償獲得元老，自認有理由繼續保有養子</div>
+        <div class="opt">(C)主文：劉珵須賠償鄭七，並不得與元老恢復父子關係</div>
+        <div class="opt">(D)理由：鄭七已撫養元老三年；元老已對生父心懷不滿</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：本案是鄭七「入詞」（具文陳述、起訴），欲在三年後取回他出錢買得的養子元老，自認有理由繼續保有——此即「訴訟雙方主張的事實」。(B)正確。(A)提告者是鄭七（原告），被告應是劉珵（與元老），程十乙非原告，且文中元老已逃歸本父劉珵，故當事人對應有誤。(C)主文是「決小杖二十、押付族長劉萬二收養」，並無「劉珵須賠償鄭七」或「不得恢復父子關係」之決定。(D)文中判定「決無復合之理」、不准鄭七取回，與(D)「鄭七已撫養三年（即應歸鄭七）」的推論方向相反；「元老對生父心懷不滿」於文無據。故選(B)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">22.</span>下列敘述，最符合上文寫作方式的是：</div>
+      <div class="opts">
+        <div class="opt">(A)全文大致先提出法律規定，再說明案件違背該法條，最後敘述判決結果</div>
+        <div class="opt">(B)說明案件時，先列被告自陳的事實，再敘原告的反駁，再舉證人的佐證</div>
+        <div class="opt">(C)以「其罪在子、其責在父」為綱領，依序指陳「子不子、父不父」之過</div>
+        <div class="opt">(D)時見教化口吻，除對悖倫者嚴辭訓斥，並期勉受託者負起維護禮教之責</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)文中對劉珵「兩賣其子、敗人倫滅天理」嚴辭訓斥（悖倫者），末又「請萬二宣教嚴與鈐束……為衣冠之玷，亦一美事」，期勉受託收養的族長負起維護禮教之責，充滿教化口吻，最符合。(A)全文以倫常綱領（父子人倫）切入，並非先列法律條文再指其違背。(B)敘事是順述劉珵兩度賣子的經過，並非「先被告自陳、再原告反駁、再證人佐證」的對辯結構。(C)首句「其罪在子、其責在父」是泛論父子倫常的兩面，本案實際指責的是「父不父」（劉珵賣子），並未依序指陳「子不子」之過，與全文重心不符。故選(D)。</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">23–24 為題組</div>
+    <div class="passage">
+      <p>唐代稱主掌考試為知貢舉。因知貢舉者有取捨大權，舉子便在考試前向其投詩獻文，以博得青睞，一旦登第，感恩終生，於是產生特有的「座主」與「門生」關係。柳宗元〈與顧十郎書〉中說：「凡號門生而不知恩之所自出者，非人也。」崔群的例子也反映了當時這種社會意識。崔群在中唐時被譽為賢士，韓愈盛讚他「考之言行而無瑕尤」，但他對座主與門生關係，卻表露出相當世俗的看法。《獨異志》云：</p>
+      <p>陸贄選典貢舉，多得名士，所薦門生，貴達者甚眾。崔群為相，清慎方雅，時人鮮儷。其妻李氏，因暇日嘗勸其樹莊田，以為子孫之業。崔群曰：「予有三十所美莊良田，遍在天下，夫人復何憂？」夫人曰：「不聞君有此業。」群曰：「吾前歲放春榜三十人，豈非良田耶？」夫人曰：「若然者，君非陸氏之門人乎？然往年君掌文柄，使陸氏一莊荒矣！」崔群慚而無對。</p>
+      <p class="note">陸相：陸贄。</p>
+      <p>以莊園比喻門生，極易為唐代人所接受。及第的舉子若違世俗，就是柳宗元指斥的「非人也」。</p>
+      <div class="src">（改寫自傅璇琮《唐代科舉與文學》）</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">23.</span>下列敘述，可藉由上文判斷確知的是：</div>
+      <div class="opts">
+        <div class="opt">(A)韓愈、陸贄皆曾於唐代知貢舉</div>
+        <div class="opt">(B)柳宗元於顧十郎知貢舉時登榜及第</div>
+        <div class="opt">(C)韓愈肯定崔群言行，但不認同其拘守座主門生關係</div>
+        <div class="opt">(D)柳宗元、崔群對座主門生關係的認知，不脫時人之見</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：(D)柳宗元主張不知恩自出者「非人也」，崔群以「放榜門生＝良田」自得，二人皆以重視座主門生關係為理所當然——正是「以莊園比喻門生，極易為唐代人所接受」的時人共識，可確知，故選(D)。(A)文中只見陸贄「選典貢舉」（知貢舉），韓愈僅「盛讚崔群」，未言韓愈曾知貢舉，無法確知。(B)柳宗元〈與顧十郎書〉只引其論門生之語，未言他在顧十郎知貢舉時及第。(C)韓愈肯定崔群言行屬實，但文中未提韓愈「不認同」崔群拘守此關係，無從判斷。故選(D)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">24.</span>上文《獨異志》中的崔群之妻說「陸氏一莊荒矣」，最可能的原因是：</div>
+      <div class="opts">
+        <div class="opt">(A)譏嘲陸贄未曾知貢舉，缺乏門生</div>
+        <div class="opt">(B)暗諷崔群受陸贄提拔，卻不報恩</div>
+        <div class="opt">(C)感嘆陸贄子孫不上進，門庭漸衰</div>
+        <div class="opt">(D)提醒崔群以陸贄為戒，買田躬耕</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：崔群既以「門生＝良田」自比，妻便反問：你不也是陸贄選拔的門生（陸氏的一塊良田）嗎？然而你掌文柄放榜、廣收自己門生，卻冷落了座主陸贄——「使陸氏一莊荒矣」即指陸贄這塊「良田」（門生崔群）荒蕪了，暗諷崔群受陸贄提拔卻未盡報恩之責。(B)正確。(A)文中陸贄正是「選典貢舉」、門生眾多，非缺乏門生。(C)非指陸贄子孫，而是以莊喻門生關係。(D)妻先前是勸崔群「樹莊田」，但此句重點在以喻諷崔群不報座主之恩，非「躬耕」。故選(B)。</div>
+    </div>
+  </div>
+
+  <h3 class="sub">二、多選題</h3>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">25.</span><span class="multi">（多選）</span>下列文句畫底線的詞語，運用適當的是：</div>
+    <div class="opts">
+      <div class="opt">(A)就算勉強通過安全檢查，但心存僥倖的防災態度，仍<u>不足為訓</u></div>
+      <div class="opt">(B)世事變化如<u>白雲蒼狗</u>，刻骨銘心的情感與誓約，已成過眼雲煙</div>
+      <div class="opt">(C)這篇文章見解獨特，不同流俗，有如<u>空谷足音</u>，是難得的佳作</div>
+      <div class="opt">(D)萊特兄弟是發明飛機的<u>始作俑者</u>，拜其所賜，才使天涯若比鄰</div>
+      <div class="opt">(E)小陳做事<u>胸無城府</u>欠缺規劃，同事常須為其善後，而心生抱怨</div>
+    </div>
+    <div class="ans">答案：ABC</div>
+    <div class="exp">詳解：(A)「不足為訓」指不能當作典範法則；心存僥倖的態度不足為訓，用法正確。(B)「白雲蒼狗」喻世事變化無常，正確。(C)「空谷足音」喻難得稀有的人事物（如荒谷中忽聞足音），用以讚難得佳作，正確。(D)「始作俑者」是貶義，指首開惡例之人，用於讚揚萊特兄弟發明飛機不當，應改「先驅／開創者」。(E)「胸無城府」是褒義，指坦率真誠、無心機，與「欠缺規劃、須人善後」的貶意語境矛盾，應改「漫無計畫」之類。故選(A)(B)(C)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">26.</span><span class="multi">（多選）</span>中文文句中的「以」，可用於某項作為之後，表示該作為的目的，例如「保持距離（作為），以策安全（目的）」。下列畫底線文句中的「以」，屬於此種用法的是：</div>
+    <div class="opts">
+      <div class="opt">(A)垣牆周庭，<u>以</u>當南日</div>
+      <div class="opt">(B)願陛下託臣<u>以</u>討賊興復之效</div>
+      <div class="opt">(C)無求生<u>以</u>害仁，有殺身<u>以</u>成仁</div>
+      <div class="opt">(D)挾飛仙<u>以</u>遨遊，抱明月而長終</div>
+      <div class="opt">(E)余嘉其能行古道，作師說<u>以</u>貽之</div>
+    </div>
+    <div class="ans">答案：ACE</div>
+    <div class="exp">詳解：題幹要求「作為＋以＋目的」。(A)「垣牆周庭（築牆繞庭，作為），以當南日（目的：遮擋南方日照）」，符合。(C)「殺身（作為）以成仁（目的）」、「求生以害仁」皆「以」表目的，符合。(E)「作師說（作為）以貽之（目的：贈給他）」，符合。(B)「託臣以討賊興復之效」之「以」是「把……（任務）交託給」，相當於「拿、把」（介詞），非表目的。(D)「挾飛仙以遨遊」之「以」表並列、修飾的連接（同「而」），是「挾著飛仙而遨遊」，非目的關係。故選(A)(C)(E)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">27.</span><span class="multi">（多選）</span>下列各組「」內的詞，意義前後相同的是：</div>
+    <div class="opts">
+      <div class="opt">(A)三五年內，即「當」太平／快意「當」前，適觀而已矣</div>
+      <div class="opt">(B)便扶「向」路，處處誌之／「向」時估帆所出入者，時已淤為沙灘</div>
+      <div class="opt">(C)爾其自戕「爾」手／蒙賜月明之照，乃「爾」寂飲，何不呼嫦娥來</div>
+      <div class="opt">(D)若亡鄭而有益於君，「敢」以煩執事／入咸陽，毫毛不「敢」有所近</div>
+      <div class="opt">(E)軒凡四遭火，「得」不焚，殆有神護者／「得」比勁節長垂，千人共仰</div>
+    </div>
+    <div class="ans">答案：BE</div>
+    <div class="exp">詳解：(B)兩「向」皆「從前、先前」之意（便扶向路＝沿著先前的路；向時＝先前），相同。(E)兩「得」皆「能夠」之意（得不焚＝能夠不被燒；得比勁節＝能夠比擬勁節），相同。(A)前「當」為「將、會」（即當太平＝將會太平），後「當」為「在……之前」（當前＝眼前），不同。(C)前「爾」為代詞「你的」（爾手＝你的手），後「爾」為「如此、這樣」（乃爾＝竟如此），不同。(D)前「敢」為「豈敢、怎敢」之謙詞（敢以煩執事＝怎敢拿來煩勞您），後「敢」為「膽敢」（不敢有所近＝不膽敢侵犯），語意不同。故選(B)(E)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">28.</span><span class="multi">（多選）</span>依據下文，關於臺灣的海洋歷史文化，敘述適當的是：</div>
+    <div class="passage">
+      <p>臺灣位處廣闊海洋中，島上不同族群，都有海洋活動的歷史經驗。部分史前族群和平埔族人駕駛側翼板的船隻配合洋流、季風遠航，卑南族有海祭祭典，達悟人更是典型的海洋民族。清帝國治臺期間，福建、廣東人民冒險渡過黑水溝來臺灣，其冒險打拚、追求「出頭天」的精神，成為臺灣強韌生命力的根源。1949年，大量移入的新住民，增加了臺灣社群構成的多樣性。兩波移民雖原籍地與背景不同，「過鹹水」則是共同的歷史記憶。</p>
+      <p>明、清時期的閩南移民，帶來冒險謀利的商業性格。臺灣從南到北港口林立，顯示蓬勃發展的生命力。大航海時代，東亞海域在國際貿易上的地位日漸重要，而臺灣因地處此一海域的交通要衝，遂成為各國進行商業交易的集散地。西班牙、荷蘭先後占領臺灣，將臺灣推向西方近代化的進程，也帶來商業文明的思維。回望歷史，中國、日本、南亞與西方國家的文化在此地交流，並融合原民的南島文化，形成特殊的臺灣文化。</p>
+      <div class="src">（改寫自戴寶村《臺灣的海洋歷史文化》）</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)「過鹹水」的經驗，是不同時代漢人移民相同的歷史記憶</div>
+      <div class="opt">(B)商業文明思維與近代化進程，奠基於兩波漢人移民的拓墾</div>
+      <div class="opt">(C)被近代西方列強占據後，海上貿易才蓬勃發展，因而港口林立</div>
+      <div class="opt">(D)因地理條件、南島民族、渡海移民及經貿活動，形成文化特色</div>
+      <div class="opt">(E)除融合原民、漢人文化，亦受到日本、南亞與西方文化的影響</div>
+    </div>
+    <div class="ans">答案：ADE</div>
+    <div class="exp">詳解：(A)文中清代閩粵移民與1949年移民「兩波移民雖背景不同，『過鹹水』則是共同的歷史記憶」，符合。(D)文末歸納臺灣文化由地理要衝、南島原民、渡海移民、經貿交流等因素融合而成，符合。(E)「中國、日本、南亞與西方國家的文化在此交流，並融合原民南島文化」，符合。(B)錯在「商業文明思維與近代化進程奠基於兩波漢人移民的拓墾」——文中近代化與商業文明是西班牙、荷蘭占領所帶來，非奠基於漢人移民拓墾。(C)錯在因果倒置與時序——文中閩南移民帶來商業性格、港口林立、海上貿易蓬勃，是在西方列強占據「之前／同時」即已蓬勃，並非「被占據後才蓬勃」。故選(A)(D)(E)。</div>
+  </div>
+
+  <div class="q">
+    <div class="qstem"><span class="qno">29.</span><span class="multi">（多選）</span>關於硃砂（主成分為硫化汞），符合下列資料所述的是：</div>
+    <div class="passage">
+      <div class="figure">〔圖文資料〕由「巴寡婦清」（女子）與「中醫師」（男子）對話呈現，旁附行政院衛生署公告與古文引述，分「水飛」「升煉」兩法。</div>
+      <p><strong>〔行政院衛生署公告〕</strong>（署授藥字第0940002424號）主旨：自94年5月1日起，禁止中藥用硃砂製造、調劑、輸入、輸出、販賣或陳列。</p>
+      <p><strong>〔水飛〕</strong>▲惟取好砂，軋碎如微塵，入缸注清水澄浸。▲過三日夜，其上浮者不堪入藥，傾入別缸。其下沉結者，曬乾即頭朱也。</p>
+      <p><strong>〔升煉〕</strong>▲次砂不入藥，作爐置砂於中，下承以水，上覆以盆，器外加火，則煙飛於上，水銀溜於下。▲丹砂性寒而無毒，入火則熱而有毒，能殺人。▲水銀乃至陰毒物，因火煅丹砂而出，或加鹽、礬煉而為輕粉，或加硫黃升而為銀朱。</p>
+      <p>炮製藥用硃砂，須重複水飛法多次方可，耗時費力。若不肖者私下以機器研磨，會因機器運轉的高溫，使硃砂產生劇毒，一旦入藥，極其危險。</p>
+      <div class="src">古文敘述參考《天工開物》、《本草綱目》。</div>
+    </div>
+    <div class="opts">
+      <div class="opt">(A)水飛法是將硃砂先以清水反覆淘洗，再曬乾研成粉末</div>
+      <div class="opt">(B)今日若以機器研磨取代水飛法，將因高溫使硃砂含有劇毒</div>
+      <div class="opt">(C)升煉法主要用於煉製水銀，水銀加入硫黃之後可再產生銀朱</div>
+      <div class="opt">(D)銀朱藉升煉獲得，不僅速度快，毒性也比水飛法獲得的頭朱低</div>
+      <div class="opt">(E)藥用硃砂若以安全方式炮製，非全不可用，但臺灣目前完全禁用</div>
+    </div>
+    <div class="ans">答案：BCE</div>
+    <div class="exp">詳解：(B)文末「若不肖者私下以機器研磨，會因機器運轉的高溫，使硃砂產生劇毒」，符合。(C)升煉法「下承以水，上覆以盆，器外加火，則煙飛於上，水銀溜於下」（煉製水銀），且「水銀……或加硫黃升而為銀朱」（水銀加硫黃可再成銀朱），符合。(E)公告自94年起禁止中藥用硃砂之製造調劑輸出入販賣陳列（臺灣目前完全禁用），但文中亦言以安全的水飛法重複炮製仍可得藥用頭朱（非全不可用），符合。(A)錯在水飛法是「軋碎如微塵、注清水澄浸、靜置沉澱取下沉結者曬乾」，並非「反覆淘洗再研成粉末」，且「上浮者不堪入藥」。(D)錯在文中只言銀朱由水銀（火煅丹砂）加硫黃升煉而得，並未比較銀朱與頭朱的毒性高低，「毒性較低」於文無據，且丹砂入火「熱而有毒、能殺人」反顯升煉產物毒性高。故選(B)(C)(E)。</div>
+  </div>
+
+  <div class="group">
+    <div class="grouphead">30–31 為題組</div>
+    <div class="passage">
+      <p><strong>甲</strong></p>
+      <p>鄭成功起兵荼毒濱海，民間患之。有問善知識云：「此何孽肆毒若是？」答曰：「乃東海大鯨也。」問何時而滅？曰：「歸東即逝。」凡成功所犯之處，如南京、溫、台並及臺灣，舟至海水為之暴漲。順治辛丑攻臺灣，紅毛先望見一人冠帶騎鯨，從鹿耳而入，隨後成功將舟由是港進。癸卯成功未疾時，轄下夢見前導稱成功至，視之，乃鯨首冠帶乘馬，由鯤身奮入於外海。未幾，成功病卒，正符「歸東即逝」之語。</p>
+      <div class="src">（《重修福建臺灣府志・叢談》）</div>
+      <p class="note">善知識：指高僧大德。</p>
+      <p><strong>乙</strong></p>
+      <p>鄭成功，倭產也。誕降之前一日，天晴霽無片雲。薄暮，忽有雷破土窟而出，煙霾漲天，人對面不可辨。少頃，狂風疾雨，拔古木且盡，屋瓦皆飛，平地水深數尺。正錯愕間，空中有聲，如天崩地裂，繞郭顛簸不止。眾相驚以地震，曰：「弗去懼壓。」則皆走，亟覓山村避之。天明，諜者言島中有鯨鯢長數十丈，夭矯起波間。金光閃爍，噓氣如雷鳴，風濤暴漲，隱隱有金戈鐵馬之聲不絕。舟航糜碎，溺入海盡死，竟夜哭聲震天。雞鳴，風始定，魚亦不見。相譁以為妖怪云。是夕，成功生，人奇之。</p>
+      <p class="note">翁氏：鄭成功的母親。</p>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">30.</span><span class="multi">（多選）</span>關於甲、乙二文中鄭成功的事蹟，敘述適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)出生之日傳說大鯨現身，引發巨浪破壞船隻</div>
+        <div class="opt">(B)出生後因降伏害人的大鯨，其母受倭人禮敬</div>
+        <div class="opt">(C)擁有騎鯨的天賦，因而率軍船征戰無往不利</div>
+        <div class="opt">(D)率兵剿滅海賊，解救了久被荼毒的濱海人民</div>
+        <div class="opt">(E)病死於臺灣，符應高僧大鯨歸東即逝的預言</div>
+      </div>
+      <div class="ans">答案：AE</div>
+      <div class="exp">詳解：(A)乙文寫成功出生當夜（誕降）「島中有鯨鯢……風濤暴漲……舟航糜碎，溺入海盡死」，正是大鯨現身、巨浪破壞船隻，符合。(E)甲文善知識（高僧）言此孽「乃東海大鯨」、「歸東即逝」，後成功未疾時轄下夢見鯨首冠帶乘馬入海，「未幾，成功病卒，正符『歸東即逝』之語」，符合。(B)乙文未言成功「降伏大鯨」，亦無「其母受倭人禮敬」之事。(C)甲文是紅毛望見「一人冠帶騎鯨」入鹿耳門，屬攻臺異象之傳說，非成功「擁有騎鯨天賦而征戰無往不利」。(D)甲文反言成功「起兵荼毒濱海，民間患之」，是被視為害民的「孽」，非剿滅海賊解救濱海人民。故選(A)(E)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">31.</span><span class="multi">（多選）</span>關於甲、乙二文的寫作方式，敘述適當的是：</div>
+      <div class="opts">
+        <div class="opt">(A)分從神異事蹟、中日混血角度，解釋鄭氏軍事才能卓越之因</div>
+        <div class="opt">(B)均藉描述海水暴漲，以凸顯鄭氏船隊之軍威浩大、軍容壯盛</div>
+        <div class="opt">(C)均記載鄭成功與鯨魚密切關聯的夢境，以凸顯鄭氏乃非常人</div>
+        <div class="opt">(D)皆敘寫鄭成功攻臺時獲神靈天助，登陸鹿耳門後，勢如破竹</div>
+        <div class="opt">(E)皆以清廷統治的觀點，看待鄭氏攻打荷人、占領臺灣的事蹟</div>
+      </div>
+      <div class="ans">答案：CE</div>
+      <div class="exp">詳解：(C)甲文有「轄下夢見前導……乃鯨首冠帶乘馬」之夢；乙文出生夜大鯨現身的異象，亦帶夢幻怪異色彩，二文皆以鄭成功與鯨的關聯凸顯其非常人（鯨之化身），符合。(E)二文皆出自清代方志（《重修福建臺灣府志》等），以清廷立場視鄭氏為「孽」「妖怪」「荼毒濱海」，皆站在清廷統治觀點看待鄭氏攻荷、據臺，符合。(A)二文重在記異而非「解釋軍事才能卓越之因」，且乙文僅言「倭產」，未藉混血解釋其軍事才能。(B)海水暴漲是寫災異、毀船，非凸顯鄭氏船隊軍威壯盛。(D)二文皆貶鄭氏為孽，並非寫其「獲神靈天助、勢如破竹」。故選(C)(E)。</div>
+    </div>
+  </div>
+
+  <h2 class="part">第貳部分　混合題或非選擇題</h2>
+
+  <div class="group">
+    <div class="grouphead">32–36 為題組　閱讀甲、乙、丙、丁文，回答 32–36 題</div>
+    <div class="passage">
+      <p><strong>甲</strong></p>
+      <p>回憶一直是文學重要的題材和主題。在書寫回憶的文學作品裡，一般關注的是追憶的內容、方式以及其中的自我。沒有記憶，我們就不知道自己是誰，過去曾是什麼，未來又將有什麼樣的發展。我們是自我記憶的總和，記憶提供持續的自我意識，若改變記憶，就改變了那稱之為「我」的人。</p>
+      <p>引起回憶的事物，把我們的注意力引向不復存在的過往情景。這些事物就像是過去時光斷裂後餘存的碎片，出現在當下的現實，具有路標作用，引發我們向恢復整體的方向前進。一如《追憶似水年華》主角馬塞爾，因為椴花茶與瑪德蓮糕混融的氣味，喚醒童年和過去的記憶。</p>
+      <p>文學作品常見的回憶方式有二：一種是自主的回憶，一種是不由自主的回憶。前者是主動地重建過去，而後者則是在無預期的狀況下，透過某種感覺和提醒物（例如瑪德蓮糕），將早已遺忘了的往日時光，一下子召喚到眼前，從而湧現出失而復得的喜悅與幸福；同時，記憶中的往事，只是碎裂的斷片，其實無法完整恢復，從而讓人意識到時光的失落和自我的變化，於是懷舊、惆悵、感傷。</p>
+    </div>
+
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">32.</span>請依據甲文，回答下列問題：</div>
+      <div class="subq">（1）琦君的〈髻〉是一篇回憶散文，由下框所示全篇的首段來看，該文屬於哪一種「文學作品常見的回憶方式」？（占2分，作答字數：10字以內。）</div>
+      <div class="passage">
+        <p>母親年輕的時候，一把青絲梳一條又粗又長的辮子，白天盤成了一個螺絲似的尖髻兒，高高地翹起在後腦，晚上就放下來掛在背後。我睡覺時挨著母親的肩膀，手指頭繞著她的長髮梢玩兒，雙妹牌生髮油的香氣混和著油垢味直薰我的鼻子。有點兒難聞，卻有一份母親陪伴著我的安全感，我就呼呼地睡著了。</p>
+      </div>
+      <div class="subq">（2）回憶時，通常會因同時意識到昔日時光的哪些情況，從而引發了怎樣的感受？（占4分，作答字數：30字以內。）</div>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）自主的回憶。<br>（2）失而復得的喜悅；意識到往日已逝（時光失落）的感傷。（亦可：往事再現的喜悅；時光流逝的懷舊、惆悵之感。）</div>
+      <div class="exp">詳解：<br>（1）甲文分回憶為「自主的回憶（主動重建過去）」與「不由自主的回憶（受提醒物觸發）」。〈髻〉首段是琦君「主動地」追述、重建母親年輕時梳髻的往事，並無瑪德蓮糕一類「不期而遇的提醒物」觸發，故屬「自主的回憶」。<br>（2）依甲文末段，回憶時一方面因往日「失而復得」而生喜悅幸福；另一方面又因「記憶只是碎裂斷片、無法完整恢復」，意識到時光失落、自我變化，而生懷舊、惆悵、感傷。作答須兼含「喜悅」與「感傷」兩面，且各自扣住「往日再現／往日已逝」。</div>
+    </div>
+
+    <div class="passage">
+      <p><strong>乙</strong></p>
+      <p class="note">短期記憶：腦中一種低容量記憶類型，可將自外界接收的資訊，於短時間（5～20秒）內保持使用狀態。<br>長期記憶：儲存在腦中且可長時間保存的記憶，記憶容量較大。</p>
+      <p>重啟感情記憶的開關，就在於各種感官體驗，尤其是難以關閉、無法拒絕的嗅覺。一般來說，人體接收感官訊息時，會經過大腦的視丘，再由視丘將訊息傳遞給大腦其他部位。而產生嗅覺的氣味因子則會繞過視丘直達杏仁核（負責處理情緒）與海馬迴（負責處理記憶），因此嗅覺與情感、記憶的連結，比其他感官更直接。所見所聽的可能旋即消失在短期記憶中，但嗅覺幾乎沒有短期記憶。大腦把這些氣味和情感融合在一起，從而在遙遠的未來，藉由氣味喚起深藏的記憶，掀起濃重的懷舊思緒。</p>
+      <div class="src">（改寫自戴安・艾克曼《氣味、記憶與愛欲》）</div>
+    </div>
+
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">33.</span>請依據甲、乙文，回答下列問題：</div>
+      <div class="subq">（1）甲文以「斷片」、乙文以「照片褪色」作譬喻，請說明二者分別形容記憶的什麼特徵？（占4分，作答字數：各10字以內。）</div>
+      <div class="subq">（2）依據乙文，甲文中《追憶似水年華》裡的馬塞爾，「喚起童年回憶」的生理路徑是什麼？（「感官」與「大腦」各占2分，作答字數：各10字以內。）　感官　＋　大腦</div>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）「斷片」：記憶不完整／無法完整恢復；「照片褪色」：記憶逐漸喪失精準／逐漸失去細節。<br>（2）感官：嗅覺（鼻子）；大腦：杏仁核＋海馬迴。</div>
+      <div class="exp">詳解：<br>（1）甲文「斷片」承「記憶只是碎裂的斷片，無法完整恢復」，形容記憶的「不完整、無法完全還原」；乙文「照片褪色」（題引）譬喻記憶隨時間「逐漸喪失精準、細節漸失」。二喻角度不同：前者指殘缺、後者指淡化。<br>（2）乙文指氣味因子「繞過視丘，直達杏仁核（處理情緒）與海馬迴（處理記憶）」。馬塞爾正是因瑪德蓮糕與椴花茶的「氣味（嗅覺）」喚起回憶，故生理路徑為：感官＝嗅覺（鼻子）→大腦＝杏仁核＋海馬迴。</div>
+    </div>
+
+    <div class="passage">
+      <p><strong>丙</strong></p>
+      <p>簾外雨潺潺，春意闌珊。羅衾不耐五更寒。夢裡不知身是客，一晌貪歡。　獨自莫憑闌，無限江山，別時容易見時難。流水落花春去也，天上人間。</p>
+      <div class="src">（李煜〈浪淘沙〉）</div>
+      <p class="note">李煜：南唐最後一任國君，在位十五年，國滅被俘入宋。</p>
+      <p><strong>丁</strong></p>
+      <p>醉裡挑燈看劍，夢回吹角連營。八百里分麾下炙，五十絃翻塞外聲。沙場秋點兵。　馬作的盧飛快，弓如霹靂弦驚。了卻君王天下事，贏得生前身後名。可憐白髮生。</p>
+      <div class="src">（辛棄疾〈破陣子〉）</div>
+      <p class="note">辛棄疾：生於北方，二十餘歲聚眾加入義軍抗金，後率軍投奔南宋。南歸後，為當權者所忌，或放廢家居，或沉淪下僚。</p>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">34.</span>關於丙、丁二詞中的夢與現實，解讀最適當的是：（占2分，單選題）</div>
+      <div class="opts">
+        <div class="opt">(A)夢中皆突破局限，穿梭過去、現在與未來，虛實相生</div>
+        <div class="opt">(B)皆自歡快的夢境中醒來，從而生發想望落空的幻滅感</div>
+        <div class="opt">(C)李煜夢醒覺知「身是客」，辛棄疾夢中自憐「白髮生」</div>
+        <div class="opt">(D)夢醒後，對照夢境與當前的境遇，皆萌生壯志未酬之嘆</div>
+      </div>
+      <div class="ans">答案：B</div>
+      <div class="exp">詳解：(B)丙詞「夢裡不知身是客，一晌貪歡」——夢中暫得歡愉，醒後驚覺身為亡國之囚，繁華已逝；丁詞「夢回吹角連營……沙場秋點兵」夢回昔日抗金的豪壯軍旅，末句「可憐白髮生」道盡夢醒後功業未成、年華已老的幻滅。二者皆自歡快（或壯盛）夢境醒來，生發想望落空之感，最切。(A)二詞夢境是追憶往昔，並無「穿梭未來」。(C)「身是客」是李煜在「夢裡」之語（夢裡不知身是客），「白髮生」是辛棄疾夢「醒後」之嘆，二者夢／醒對應錯置。(D)「壯志未酬」適用於辛棄疾，但李煜是亡國之痛、繁華成空，並非壯志未酬，不可一概而論。故選(B)。</div>
+    </div>
+
+    <div class="q">
+      <div class="qstem"><span class="qno">35.</span>若綜合甲、乙、丙、丁文提出下列理解，對①、②是否適當的研判應是：（占2分，單選題）</div>
+      <div class="subq">①丙詞以「一晌」形容「貪歡」，此歡樂既是片刻的，應屬於短期記憶。</div>
+      <div class="subq">②丁詞寫吹角、塞外聲、點兵，融入年少抗金記憶的斷片，並潛藏夢想。</div>
+      <div class="opts">
+        <div class="opt">(A)①、②皆適當</div>
+        <div class="opt">(B)①、②皆不適當</div>
+        <div class="opt">(C)①適當，②不適當</div>
+        <div class="opt">(D)①不適當，②適當</div>
+      </div>
+      <div class="ans">答案：D</div>
+      <div class="exp">詳解：①不適當。乙文「短期記憶」指外界資訊在腦中5～20秒的暫存狀態；丙詞「一晌貪歡」雖時間短暫，但這是「夢中歡愉的時間長短」，與「短期記憶」這一記憶儲存類型無關，是混淆「片刻」與「短期記憶」兩個不同概念。②適當。丁詞「吹角連營、五十絃翻塞外聲、沙場秋點兵」皆是辛棄疾年少抗金軍旅記憶的片段（斷片），且寄寓「了卻君王天下事」的恢復夢想，符合甲文「斷片」與「潛藏夢想」之說。故①不適當、②適當，選(D)。</div>
+    </div>
+
+    <div class="q nonsel">
+      <div class="qstem"><span class="qno">36.</span>若參照甲文理解丙、丁二詞，請回答下列問題：</div>
+      <div class="subq">（1）丙詞以「天上人間」的對比表達感受，亦暗示作者意識到怎樣的「自我」的變化？（占2分，作答字數：20字以內。）</div>
+      <div class="subq">（2）夢是文學家表述記憶的一種手法。假設丁詞「夢回」後所寫的夢境，屬於「不由自主的回憶」，詞中何者是「提醒物」？它與作者回憶起的往事有何關聯？（占4分，作答字數：30字以內。）</div>
+      <div class="ans">參考答案（大考中心公布）：<br>（1）由帝王淪為囚徒。（或：由生命的主人變成受人宰制的人。）<br>（2）提醒物：劍；關聯：劍是他征戰沙場的工具，讓他想起曾馳騁於戰場（抗金的軍旅往事）。</div>
+      <div class="exp">詳解：<br>（1）「天上人間」對比昔日為南唐國君（天上）與今日國滅被俘為囚（人間），暗示自我由「帝王」淪為「囚徒」、由生命的主宰變為受人宰制者的巨大落差。扣住「身分／處境由尊轉卑」即可。<br>（2）依甲文，不由自主的回憶須有「提醒物」觸發。丁詞起句「醉裡挑燈看劍」，正是「看劍」這把「劍」觸發了「夢回吹角連營」的軍旅回憶——劍是辛棄疾昔日征戰沙場的兵器（工具），睹劍而憶起當年抗金、馳騁戰場、點兵殺敵的往事。作答須同時點出「提醒物＝劍」與「劍與沙場征戰往事的關聯」。</div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+  const YEARS=['115','114','113'];
+  let active='115', mode='practice', timer=null, remain=0, graded=false;
+
+  function letters(t){const m=(t||'').toUpperCase().match(/[A-E]/g);return m?[...new Set(m)]:[];}
+
+  function classify(q){
+    if(q.classList.contains('nonsel'))return 'nonsel';
+    const ansEl=q.querySelector(':scope > .ans');
+    const L=ansEl?letters(ansEl.textContent):[];
+    if(q.querySelector('.multi')||L.length>1)return 'multi';
+    return 'single';
+  }
+
+  // 取得可作答選項：優先 .opts > .opt；否則表格列（首格含 (A)~(E)），如量詞/對照表型選項
+  function getOpts(q){
+    const o=[...q.querySelectorAll(':scope .opts > .opt')];
+    if(o.length)return o;
+    return [...q.querySelectorAll(':scope > table tr')].filter(function(tr){
+      const c=tr.querySelector('td,th');return c&&/\(([A-E])\)/.test(c.textContent);});
+  }
+
+  function initQuestion(q){
+    const type=classify(q);
+    q.dataset.qtype=type;
+    const ansEl=q.querySelector(':scope > .ans');
+    const expEl=q.querySelector(':scope > .exp');
+    q._ans=ansEl; q._exp=expEl;
+    q.dataset.answer = ansEl?letters(ansEl.textContent).join(''):'';
+    if(ansEl)ansEl.classList.add('hidden');
+    if(expEl)expEl.classList.add('hidden');
+
+    if(type==='nonsel'){
+      // 在每個 .subq 後加作答框；無 subq 則 qstem 後加一個
+      const subs=q.querySelectorAll('.subq');
+      const targets = subs.length?subs:[q.querySelector('.qstem')];
+      targets.forEach(t=>{const ta=document.createElement('textarea');ta.className='nonin';
+        ta.placeholder='作答區（非選擇題，作答後可對照參考答案自評）';t.after(ta);});
+    }else{
+      getOpts(q).forEach(o=>{
+        const k=(o.textContent.match(/\(([A-E])\)/)||[])[1]||'';
+        o.dataset.k=k;
+        if(o.tagName==='TR')o.classList.add('opt-row');
+        o.addEventListener('click',()=>{
+          if(q.classList.contains('locked'))return;
+          if(type==='single'){getOpts(q).forEach(x=>x.classList.remove('chosen'));o.classList.add('chosen');}
+          else o.classList.toggle('chosen');
+        });
+      });
+    }
+    // 工具列
+    const tools=document.createElement('div');tools.className='qtools';
+    const b=document.createElement('button');b.className='qbtn';
+    b.textContent = type==='nonsel'?'看參考答案／詳解':'對答案';
+    b.addEventListener('click',()=>gradeOne(q,true));
+    tools.appendChild(b); q._tools=tools; q._badge=null;
+    (q._exp||q._ans||q).parentNode.insertBefore(tools, q._ans);
+    updateToolsVisibility(q);
+  }
+
+  function updateToolsVisibility(q){
+    // 練習模式顯示「對答案」；測驗模式隱藏（用交卷）
+    q._tools.style.display = (mode==='practice' && !graded)?'flex':'none';
+  }
+
+  function reveal(q){ if(q._ans)q._ans.classList.remove('hidden'); if(q._exp)q._exp.classList.remove('hidden'); }
+
+  function gradeOne(q, single){
+    const type=q.dataset.qtype;
+    q.classList.add('locked');
+    if(q._tools)q._tools.style.display='none';
+    if(type==='nonsel'){reveal(q);return null;}
+    const ans=q.dataset.answer.split('').filter(Boolean);
+    const opts=getOpts(q);
+    const full = type==='single'?2:4;
+    let got=0;
+    if(type==='single'){
+      const ch=opts.filter(o=>o.classList.contains('chosen')).map(o=>o.dataset.k);
+      got=(ch.length===1&&ans.includes(ch[0]))?full:0;
+    }else{
+      const N=opts.length, per=full/N; let s=0;
+      opts.forEach(o=>{const sel=o.classList.contains('chosen');const cor=ans.includes(o.dataset.k);s+= (sel===cor)?per:-per;});
+      got=Math.max(0,Math.round(s*100)/100);
+    }
+    opts.forEach(o=>{const sel=o.classList.contains('chosen');const cor=ans.includes(o.dataset.k);
+      if(cor)o.classList.add('opt-correct'); if(sel&&!cor)o.classList.add('opt-wrongsel');});
+    // badge
+    const badge=document.createElement('span');badge.className='qbadge '+(got===full?'ok':(got>0?'part':'no'));
+    badge.textContent = got===full?('答對 +'+full):(got>0?('部分 +'+got):'答錯 0');
+    if(q._tools){q._tools.style.display='flex';q._tools.innerHTML='';q._tools.appendChild(badge);}
+    q.dataset.got=got; q.dataset.full=full;
+    reveal(q);
+    return {got,full,type};
+  }
+
+  function showYear(y){
+    active=y; graded=false; hideScore();
+    document.querySelectorAll('.year').forEach(s=>s.classList.toggle('active', s.id==='y'+y));
+    document.querySelectorAll('.seg.years button').forEach(b=>b.classList.toggle('on', b.dataset.y===y));
+    resetYear();
+    if(timer)startTimer(true);
+  }
+
+  function curYear(){return document.getElementById('y'+active);}
+  function eachQ(fn){curYear().querySelectorAll('.q').forEach(fn);}
+
+  function resetYear(){
+    eachQ(q=>{q.classList.remove('locked');
+      getOpts(q).forEach(o=>o.classList.remove('chosen','opt-correct','opt-wrongsel'));
+      if(q._ans)q._ans.classList.add('hidden'); if(q._exp)q._exp.classList.add('hidden');
+      q.removeAttribute('data-got');
+      if(q._tools){q._tools.innerHTML='';const b=document.createElement('button');b.className='qbtn';
+        b.textContent=q.dataset.qtype==='nonsel'?'看參考答案／詳解':'對答案';
+        b.addEventListener('click',()=>gradeOne(q,true));q._tools.appendChild(b);updateToolsVisibility(q);}
+      q.querySelectorAll('textarea.nonin').forEach(t=>t.value='');
+    });
+  }
+
+  function submit(){
+    graded=true; let got=0,full=0,non=0,done=0,tot=0;
+    eachQ(q=>{const r=gradeOne(q,false);
+      if(q.dataset.qtype==='nonsel'){non++;}
+      else{tot++; if(r){got+=r.got;full+=r.full;} if([...q.querySelectorAll('.opt')].some(o=>o.classList.contains('chosen')))done++;}
+    });
+    if(timer){clearInterval(timer);timer=null;}
+    showScore(got,full,non,tot,done);
+  }
+
+  function showScore(got,full,non,tot,done){
+    const bar=document.getElementById('scorebar');
+    document.getElementById('sc-big').textContent=`選擇題 ${Math.round(got*10)/10} / ${full} 分`;
+    document.getElementById('sc-sub').textContent=
+      `${active} 學年度・作答 ${done}/${tot} 題選擇題・非選擇題 ${non} 題請對照參考答案自評`;
+    bar.classList.add('show');
+  }
+  function hideScore(){document.getElementById('scorebar').classList.remove('show');}
+
+  function fmt(s){const m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
+  function startTimer(reset){
+    const el=document.getElementById('tval');
+    if(reset)remain=90*60;
+    if(timer)clearInterval(timer);
+    el.textContent=fmt(remain);
+    timer=setInterval(()=>{remain--;el.textContent=fmt(remain);
+      if(remain<=0){clearInterval(timer);timer=null;submit();}},1000);
+    document.getElementById('timerwrap').classList.remove('hidden');
+  }
+  function stopTimer(){if(timer){clearInterval(timer);timer=null;}document.getElementById('timerwrap').classList.add('hidden');}
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.querySelectorAll('.q').forEach(initQuestion);
+    document.querySelectorAll('.seg.years button').forEach(b=>b.addEventListener('click',()=>showYear(b.dataset.y)));
+    document.querySelectorAll('.seg.modes button').forEach(b=>b.addEventListener('click',()=>{
+      mode=b.dataset.m;document.body.className='mode-'+mode;
+      document.querySelectorAll('.seg.modes button').forEach(x=>x.classList.toggle('on',x.dataset.m===mode));
+      document.querySelectorAll('.q').forEach(updateToolsVisibility);
+    }));
+    document.getElementById('btn-submit').addEventListener('click',submit);
+    document.getElementById('btn-reset').addEventListener('click',()=>{graded=false;resetYear();hideScore();document.querySelectorAll('.q').forEach(updateToolsVisibility);if(timer)startTimer(true);});
+    document.getElementById('btn-timer').addEventListener('click',()=>{if(timer)stopTimer();else startTimer(true);});
+    document.getElementById('sc-close').addEventListener('click',hideScore);
+    document.body.className='mode-practice';
+    showYear('115');
+  });
+})();
+</script>
+</body></html>
